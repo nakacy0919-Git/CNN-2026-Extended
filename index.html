@@ -226,12 +226,118 @@
             .vocab-items { grid-template-columns: 1fr; }
         }
     </style>
+
+<style id="powerslide-premium">
+:root{--ps-ink:#18342f;--ps-muted:#506b65;--ps-green:#087b6a;--ps-deep:#06594e;--ps-line:#dbe8e3;--ps-soft:#e8f5ef;--ps-grad:linear-gradient(115deg,#065b50 0%,#087d6b 48%,#139a81 100%);--ps-size:clamp(20px,2.05vw,32px)}
+html,body{background:#edf4f1;color:var(--ps-ink);font-family:Inter,"Helvetica Neue",Arial,"Hiragino Sans",Meiryo,sans-serif}
+body{padding:8px;gap:7px;box-sizing:border-box}
+button,select,input{font-family:inherit} button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #159d83;outline-offset:2px}
+.ps-brand{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:52px;padding:8px 15px;box-sizing:border-box;background:var(--ps-grad);color:white;border-radius:12px;box-shadow:0 3px 12px #074b4220}
+.ps-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.ps-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:#ffffff24;border:1px solid #ffffff60;flex:none}
+.ps-mark svg{width:23px;height:23px}
+.ps-wordmark{font-weight:800;font-size:20px;letter-spacing:-.045em;line-height:1}
+.ps-edition{font-size:10px;letter-spacing:.12em;font-weight:650;color:#e0fff6;margin-top:5px;white-space:nowrap}
+.ps-top-actions{display:flex;align-items:center;gap:6px}
+.ps-top-actions button{color:white;background:#ffffff17;border:1px solid #ffffff55;border-radius:7px;min-height:34px;padding:5px 10px;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.ps-top-actions button:hover,.ps-top-actions button[aria-pressed=true]{background:white;color:var(--ps-deep)}
+.ps-nav-shell{width:100%;display:flex;align-items:center;gap:7px;flex:none;min-width:0}
+.nav-container{flex:1;min-width:0;width:auto;height:38px;min-height:38px;gap:4px;margin:0;scrollbar-width:thin;scrollbar-color:#a2c7b9 transparent;padding:0 0 2px;box-sizing:border-box;align-items:stretch}
+.nav-btn{flex:0 0 70px;min-width:70px;border:1px solid var(--ps-line);background:#fff;color:var(--ps-muted);border-radius:7px;box-shadow:none;font-size:11px;font-weight:700}
+.nav-btn:hover{background:var(--ps-soft);color:var(--ps-deep)} .nav-btn.active{background:var(--ps-grad);border-color:#087b6a;color:white}
+.ps-picker{display:flex;align-items:center;gap:4px;flex:none}
+.ps-picker button,.ps-picker select{border:1px solid var(--ps-line);background:white;color:var(--ps-ink);border-radius:7px;height:36px;font-size:12px;font-weight:650;cursor:pointer}
+.ps-picker button{width:34px;font-size:20px}.ps-picker select{width:130px;padding:0 5px}
+.app-container{border-radius:13px;box-shadow:0 4px 18px #163d3210;border:1px solid var(--ps-line);box-sizing:border-box}
+.main-screen{background:white;min-height:0}
+#drag-handle{width:9px;background:#e6f0ec;border:0;border-left:1px solid var(--ps-line);border-right:1px solid var(--ps-line)}
+#drag-handle:after{width:2px;height:28px;border:0;border-radius:4px;background:#8eb7a9}
+.sidebar{width:256px;min-width:215px;max-width:50%;background:#f7faf8;padding:10px;gap:7px;justify-content:flex-start;scrollbar-width:thin;scrollbar-color:#c3d9cf transparent}
+.sidebar-group{gap:4px;flex-shrink:0}.group-flexible{flex-grow:0;justify-content:flex-start}
+.ps-group-title{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--ps-muted);padding:3px 2px 1px}
+.sidebar .btn,.btn-num{box-shadow:none;text-shadow:none;border:1px solid var(--ps-line);background:#fff;color:var(--ps-ink);font-size:13px;font-weight:650;border-radius:7px;padding:7px 10px;min-height:34px;margin:0;box-sizing:border-box;line-height:1.1}
+.sidebar .btn:hover,.btn-num:hover{background:var(--ps-soft);opacity:1;transform:none;border-color:#9bcabb}
+.sidebar .btn:active{transform:scale(.98)} .sidebar .btn .icon-svg{fill:currentColor;width:17px;height:17px}
+.sidebar .btn-audio-nat,.sidebar .btn-audio-slow{font-size:15px!important;background:var(--ps-grad);color:white;border:0;min-height:36px;justify-content:space-between}
+.sidebar .btn-audio-slow{background:#e4f4eb;color:#07594b;border:1px solid #b9dace}
+.sidebar .btn-reading{background:var(--ps-grad);color:white;border:0;justify-content:center}
+.sidebar .btn.ps-active{background:#e0f3eb;color:#07594b;border-color:#79b9a5;box-shadow:inset 3px 0 #087b6a}
+.sidebar .btn-clear{color:#506b65;background:transparent}.sidebar .btn-point{justify-content:center}
+.audio-wrapper{padding:7px;background:white;border:1px solid var(--ps-line);border-radius:10px;box-shadow:none;margin:0}
+.audio-controls,.loop-controls{gap:5px;margin-top:4px}
+.ctrl-btn,.loop-btn{box-shadow:none;background:#f4f8f6;color:var(--ps-ink)!important;border:1px solid var(--ps-line);border-radius:6px;min-height:27px;padding:3px 1px;font-size:10px;flex-direction:row;gap:2px}
+.ctrl-btn .icon-svg{width:15px;height:15px;fill:var(--ps-deep)}
+.loop-controls .loop-btn{min-height:24px}.loop-active{background:#d6eee4!important;color:var(--ps-deep)!important;border:1px solid #68ad96!important}
+.ps-seek{display:grid;grid-template-columns:1fr auto;gap:0 7px;align-items:center;margin:5px 0 0}
+.ps-seek input{grid-column:1/-1;width:100%;height:17px;margin:0;accent-color:var(--ps-green);cursor:pointer}
+.ps-time{font-size:10px;color:var(--ps-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ps-seek select{font-size:10px;background:white;color:var(--ps-ink);border:1px solid var(--ps-line);border-radius:4px;padding:1px 3px}
+hr{border-top:1px solid var(--ps-line);margin:1px 0}
+#interactiveReading{background:#fff;color:var(--ps-ink)}
+.ir-header{padding:clamp(12px,2vh,23px) clamp(16px,2.3vw,36px);border-color:var(--ps-line);background:linear-gradient(100deg,#f2faf6,#fff 75%);gap:10px}
+.ir-eyebrow{color:var(--ps-green);font-size:11px;letter-spacing:.13em}
+.ir-title{font-size:clamp(23px,3vw,42px);font-weight:800;letter-spacing:-.035em;line-height:1.15;color:var(--ps-ink)}
+.ir-header-actions{gap:5px}.ir-action,.ir-mini-btn,.ir-icon-btn,.ir-rate{box-shadow:none;border:1px solid #cbded6;color:var(--ps-deep);background:white;border-radius:7px;font-weight:650}
+.ir-action-primary{background:var(--ps-grad);color:white;border-color:#087b6a}
+.ir-action:hover,.ir-mini-btn:hover,.ir-icon-btn:hover{background:var(--ps-soft);color:var(--ps-deep)}
+.ir-action-primary:hover{background:#06594e;color:white}
+.ir-guide{color:var(--ps-muted);background:#f7faf8;border-color:var(--ps-line);padding:7px clamp(12px,2.3vw,36px);font-size:11px}
+.ps-reading-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:7px clamp(12px,2.3vw,36px);border-bottom:1px solid var(--ps-line);background:#fff;flex:none}
+.ps-reading-tools button{background:#fff;border:1px solid var(--ps-line);color:var(--ps-muted);font-size:12px;min-height:32px;padding:5px 10px;border-radius:6px;font-weight:650;cursor:pointer}
+.ps-reading-tools button[aria-pressed=true]{background:var(--ps-soft);color:var(--ps-deep);border-color:#a5cbbb}
+.ps-tool-spacer{flex:1}
+.ir-sentence-list{padding:clamp(12px,2vw,30px) clamp(16px,2.5vw,42px);gap:12px}
+.ir-sentence{padding:clamp(10px,1.25vw,18px) clamp(12px,1.6vw,24px);border:1px solid var(--ps-line);border-radius:10px;background:#fff;box-shadow:none}
+.ir-sentence-toolbar{gap:8px}.ir-number{color:var(--ps-green);background:#e7f4ed;font-weight:750;letter-spacing:.08em}
+.ir-english{font-size:var(--ps-size);font-weight:450;line-height:1.65;letter-spacing:0;overflow-wrap:break-word;color:var(--ps-ink)}
+.ir-word{text-decoration:none}.ir-word:hover,.ir-word:focus-visible{color:var(--ps-deep);background:#dff3e9;outline:none;text-decoration:underline;text-decoration-color:#29977f}
+.ps-article .ir-sentence{border:0;border-bottom:1px solid #e6eee9;border-radius:0;padding:8px 0 14px}
+.ps-article .ir-sentence-list{gap:4px}.ps-article .ir-sentence:last-child{border-bottom:0}
+.ps-hide-text .ir-english{visibility:hidden}
+.ps-focus .sidebar,.ps-focus #drag-handle{display:none}
+.ps-focus .main-screen{width:100%}
+.ir-popup{background:#092d27a0}.ir-popup-card{box-shadow:0 18px 60px #0a403744}
+.ir-popup-head{background:#eff8f3;border-color:var(--ps-line)} .ir-popup-title,.ir-popup-label,.ir-meaning{color:var(--ps-deep)}
+.ir-popup-subtitle,.ir-phrase-word span{color:var(--ps-muted)}
+.ir-popup-close{border-color:var(--ps-line);color:var(--ps-deep)}
+.ir-japanese-text{background:#eff8f3;border-color:#159a80}.ir-translation-pair,.ir-phrase-word{border-color:var(--ps-line)}
+.ir-phrase-word{background:#f8fbf9}
+.modal-overlay{background:#092d27a8}.modal-content{border-radius:16px;box-shadow:0 16px 60px #0a302b44}
+.reading-heading,.gauge-text,.vocab-fallback h3{color:var(--ps-deep)}
+.btn-mode{background:#edf4f0;color:var(--ps-ink);text-shadow:none;box-shadow:none;border:1px solid var(--ps-line)}
+.btn-mode.active,.btn-mic{background:var(--ps-grad);color:white;text-shadow:none;box-shadow:none;border:0}
+.transcript-display{border:1px solid var(--ps-line);background:#f7faf8;font-weight:500;color:var(--ps-ink)}
+.user-speech-display{background:#eaf6ef;border:1px solid #c7e4d7;color:#276b58;font-style:normal}
+.gauge-fill{stroke:#087b6a}.history-bar{background:#e5f1eb}.history-bar span{background:var(--ps-grad)}.reading-status{color:var(--ps-muted)}
+.answer-box{border-color:#087b6a;background:#0f9a7833}.answer-box.answer-key{background:#e7f5ed;color:#07594b;border-color:#087b6a}.vocab-item{border-color:var(--ps-line)}
+.ps-practice{width:min(560px,95vw);max-height:90dvh;overflow:auto;background:white;border:1px solid var(--ps-line);border-radius:17px;padding:22px;box-sizing:border-box;box-shadow:0 20px 70px #092d2740;color:var(--ps-ink)}
+.ps-practice::backdrop{background:#092d2799}
+.ps-practice-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ps-practice h2{font-size:20px;margin:0}.ps-practice p{line-height:1.5}
+.ps-practice button{cursor:pointer;background:white;color:var(--ps-deep);border:1px solid var(--ps-line);border-radius:8px;padding:10px 14px;font-weight:650}
+.ps-practice button:disabled{opacity:.4;cursor:default}.ps-practice button.ps-primary{background:var(--ps-grad);color:white;border:0}
+.ps-practice #ps-flash{width:100%;min-height:140px;background:#f0f8f3;font-size:clamp(20px,4vw,30px);overflow-wrap:anywhere;margin:12px 0}
+.ps-practice-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.ps-practice input{box-sizing:border-box;width:100%;border:1px solid var(--ps-line);border-radius:8px;padding:10px;font-size:16px;margin:8px 0}
+.ps-practice #ps-example{min-height:1.5em;color:var(--ps-muted)}
+.ps-study-status{font-size:12px;color:var(--ps-muted);margin:5px 0}
+@media(min-width:901px) and (max-height:820px){.sidebar{padding:7px;gap:4px}.sidebar-group{gap:3px}.sidebar .btn{min-height:29px;padding:5px 7px;font-size:12px}.sidebar .btn-audio-nat,.sidebar .btn-audio-slow{min-height:30px}.audio-wrapper{padding:5px}.ctrl-btn,.loop-btn{min-height:24px}.ps-group-title{padding:1px 2px}.ps-brand{min-height:44px;padding:5px 12px}.ps-mark{width:30px;height:30px}}
+@media(max-width:900px){.ps-wordmark{font-size:18px}.ps-edition{font-size:9px}.ps-top-actions button{font-size:11px;padding:5px 7px}.sidebar{width:215px;min-width:185px;padding:6px;gap:4px}.sidebar .btn{font-size:12px;min-height:30px;padding:5px 7px}.ir-title{font-size:clamp(21px,3vw,30px)}.ir-english{font-size:var(--ps-size)}.ir-header{padding:10px 14px}}
+@media(orientation:portrait) and (max-width:900px){body{padding:5px;gap:5px}.ps-nav-shell{gap:4px}.ps-picker select{width:94px}.nav-btn{flex-basis:63px;min-width:63px}.ps-brand{min-height:44px;padding:6px 9px}.ps-edition{letter-spacing:.06em}.ps-top-actions{gap:3px}.ps-top-actions button{min-height:31px;padding:4px 6px}.sidebar{max-width:none;max-height:35dvh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:5px;border-top:1px solid var(--ps-line)}.sidebar hr{display:none}.sidebar .group-flexible{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1/-1}.sidebar .group-flexible .ps-group-title,.sidebar .group-flexible .audio-status{grid-column:1/-1}.sidebar .btn{white-space:normal;min-height:35px}.ir-sentence-list{padding:10px 14px}.ps-reading-tools{padding:5px 10px}.ir-guide{padding:5px 10px}.ps-focus .main-screen{height:100%}}
+@media(max-width:500px){.ps-brand{flex-wrap:wrap;gap:5px}.ps-identity{gap:6px}.ps-mark{width:29px;height:29px}.ps-wordmark{font-size:17px}.ps-top-actions button{font-size:10px}.ps-picker button{width:25px}.ps-picker select{width:79px}.ps-top-actions #ps-full{display:none}.ir-header-actions{justify-content:flex-start}.ir-header{gap:5px}.ir-action{padding:5px 7px;font-size:11px}.ir-guide{font-size:10px}.ps-reading-tools button{min-height:30px;font-size:11px;padding:4px 7px}.ir-english{line-height:1.55}.ps-practice{padding:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
 
 
     <!-- ナビゲーション -->
-    <div class="nav-container">
+    <header class="ps-brand">
+      <div class="ps-identity"><span class="ps-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 5.5h8l1 2 1-2h8v13h-8l-1 2-1-2H3z"/><path d="M12 8v12M6 10h3M6 13h3M15 10h3M15 13h3"/></svg></span><div><div class="ps-wordmark">PowerSlide</div><div class="ps-edition">CNN WORKBOOK · EXTENDED COURSE 2026</div></div></div>
+      <div class="ps-top-actions"><button id="ps-share" type="button" title="この単元のリンクをコピー">Lesson Link</button><button id="ps-focus" type="button" aria-pressed="false" title="本文を拡大表示">Focus</button><button id="ps-full" type="button" title="全画面表示">Full Screen</button></div>
+    </header>
+    <div class="ps-nav-shell"><div class="ps-picker"><button id="ps-prev" type="button" aria-label="前の単元">‹</button><select id="ps-lesson" aria-label="単元を選択"></select><button id="ps-next" type="button" aria-label="次の単元">›</button></div>
+    <div class="nav-container" aria-label="News一覧">
         <button class="nav-btn active" onclick="selectLesson('news1', this)">News 1</button>
         <button class="nav-btn" onclick="selectLesson('news2', this)">News 2</button>
         <button class="nav-btn" onclick="selectLesson('news3', this)">News 3</button>
@@ -254,6 +360,7 @@
         <button class="nav-btn" onclick="selectLesson('news20', this)">News 20</button>
     </div>
 
+    </div>
     <!-- アプリ本体 -->
     <div class="app-container" id="appContainer">
         <!-- メイン画面 -->
@@ -278,7 +385,8 @@
                         </select>
                     </div>
                 </header>
-                <p class="ir-guide">青い下線の単語をタップ：意味と発音 ／ 日本語訳：1文ずつ表示 ／ 英文をなぞる：選択範囲の単語の意味</p>
+                <p class="ir-guide">単語をタップ：意味と発音 ／ 日本語訳：文ごとに表示 ／ 英文を選択：語句の意味</p>
+                <div class="ps-reading-tools" aria-label="本文表示設定"><button type="button" id="ps-article" aria-pressed="true">Article</button><button type="button" id="ps-sentences" aria-pressed="false">Sentences</button><button type="button" id="ps-hide" aria-pressed="false">Hide Text</button><span class="ps-tool-spacer"></span><button type="button" id="ps-smaller" aria-label="文字を小さく">A−</button><button type="button" id="ps-larger" aria-label="文字を大きく">A＋</button></div>
                 <div id="irSentenceList" class="ir-sentence-list"></div>
             </section>
             <div id="vocabFallback" class="vocab-fallback" aria-label="Vocabulary"></div>
@@ -295,7 +403,7 @@
                 <div class="audio-wrapper">
                     <button class="btn btn-audio-nat" id="btn-main-natural" onclick="togglePlayPause('natural')">
                         Natural <svg class="icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </button>
+                    </button><div class="ps-seek"><input id="ps-natural-seek" type="range" min="0" max="1" value="0" step="0.1" aria-label="natural 音声の再生位置" disabled><span class="ps-time" id="ps-natural-time">0:00 / --:--</span><select id="ps-natural-rate" aria-label="natural 音声速度"><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></div>
                     <div class="audio-controls">
                         <button class="ctrl-btn" onclick="seekAudio('natural', -5)">
                             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg> 5s
@@ -319,7 +427,7 @@
                 <div class="audio-wrapper">
                     <button class="btn btn-audio-slow" id="btn-main-slow" onclick="togglePlayPause('slow')">
                         Slow <svg class="icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                    </button>
+                    </button><div class="ps-seek"><input id="ps-slow-seek" type="range" min="0" max="1" value="0" step="0.1" aria-label="slow 音声の再生位置" disabled><span class="ps-time" id="ps-slow-time">0:00 / --:--</span><select id="ps-slow-rate" aria-label="slow 音声速度"><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></div>
                     <div class="audio-controls">
                         <button class="ctrl-btn" onclick="seekAudio('slow', -5)">
                             <svg class="icon-svg" viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg> 5s
@@ -342,7 +450,7 @@
             <hr>
 
             <!-- レイヤー切り替え & 音読ボタン -->
-            <div class="sidebar-group group-flexible">
+            <div class="sidebar-group group-flexible"><div class="ps-group-title">LEARNING TOOLS</div>
                 <button class="btn btn-point" onclick="toggleSlide('point')">
                     Get the point <svg class="icon-svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 </button>
@@ -355,7 +463,7 @@
                 
                 <div id="audioStatus" class="audio-status" role="status" aria-live="polite"></div>
                 <!-- 音読練習ボタン -->
-                <button class="btn btn-reading" onclick="openReadingMode()">Reading 🎤</button>
+                <button class="btn btn-reading" onclick="openReadingMode()">Reading &amp; Shadowing</button><button class="btn btn-script" id="ps-vocab" type="button">Vocabulary Practice</button>
             </div>
 
             <hr>
@@ -371,6 +479,7 @@
         </div>
     </div>
 
+    <dialog id="ps-practice" class="ps-practice" aria-labelledby="ps-practice-title"><div class="ps-practice-head"><h2 id="ps-practice-title">Vocabulary Studio</h2><button id="ps-close-practice" type="button" aria-label="閉じる">×</button></div><p class="ps-study-status" id="ps-practice-progress"></p><div class="ps-practice-actions"><button type="button" id="ps-flash-mode">Flashcards</button><button type="button" id="ps-quiz-mode">Fill in the Blank</button></div><div id="ps-flash-area"><button id="ps-flash" type="button"></button><p class="ps-study-status">カードをタップして意味を確認</p></div><div id="ps-quiz-area" hidden><p id="ps-question"></p><form id="ps-quiz-form"><input id="ps-quiz-answer" aria-label="英語の答え" autocomplete="off" spellcheck="false" placeholder="英語を入力"><button class="ps-primary" type="submit">Check Answer</button></form><p role="status" id="ps-quiz-feedback"></p></div><p id="ps-example"></p><div class="ps-practice-actions"><button type="button" id="ps-word-prev">‹ Previous</button><button type="button" id="ps-speak-word">Listen</button><button type="button" id="ps-word-next">Next ›</button></div></dialog>
     <!-- オーディオ要素 -->
     <audio id="audioNatural"></audio>
     <audio id="audioSlow"></audio>
@@ -716,5 +825,56 @@
     }
 </script>
 
+
+<script id="powerslide-premium-script">
+(function(){
+'use strict';
+const by=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem('ps2026-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ps2026-'+k,v)}catch(e){}}};
+const lessonKeys=Object.keys(newsData).filter(k=>/^news\d+$/.test(k)).sort((a,b)=>Number(a.slice(4))-Number(b.slice(4)));
+const picker=by('ps-lesson'), nav=document.querySelector('.nav-container');
+lessonKeys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent='News '+k.slice(4);o.title=newsData[k].title;picker.append(o)});
+function refreshLesson(){picker.value=currentFolder;const n=lessonKeys.indexOf(currentFolder);by('ps-prev').disabled=n<=0;by('ps-next').disabled=n>=lessonKeys.length-1;const active=nav.querySelector('.nav-btn.active');if(active){nav.scrollLeft=Math.max(0,active.offsetLeft-nav.offsetLeft-nav.clientWidth/2+active.offsetWidth/2);nav.querySelectorAll('.nav-btn').forEach(b=>b.setAttribute('aria-current',b===active?'true':'false'))}store.set('lesson',currentFolder)}
+function go(k){const i=lessonKeys.indexOf(k);if(i<0)return;const b=nav.querySelectorAll('.nav-btn')[i];if(b)selectLesson(k,b);refreshLesson()}
+picker.addEventListener('change',()=>go(picker.value));by('ps-prev').onclick=()=>go(lessonKeys[lessonKeys.indexOf(currentFolder)-1]);by('ps-next').onclick=()=>go(lessonKeys[lessonKeys.indexOf(currentFolder)+1]);
+nav.addEventListener('click',()=>refreshLesson());
+let mode=store.get('view')==='sentences'?'sentences':'article';let font=Math.min(44,Math.max(16,Number(store.get('font'))||0));if(!store.get('font'))font=0;
+function applyView(){document.body.classList.toggle('ps-article',mode==='article');by('ps-article').setAttribute('aria-pressed',String(mode==='article'));by('ps-sentences').setAttribute('aria-pressed',String(mode==='sentences'));store.set('view',mode)}
+by('ps-article').onclick=()=>{mode='article';applyView()};by('ps-sentences').onclick=()=>{mode='sentences';applyView()};applyView();
+function fontChange(d){if(!font)font=parseFloat(getComputedStyle(document.querySelector('.ir-english')||document.body).fontSize)||24;font=Math.min(48,Math.max(16,font+d));document.documentElement.style.setProperty('--ps-size',font+'px');store.set('font',font)}
+if(font)document.documentElement.style.setProperty('--ps-size',font+'px');
+by('ps-smaller').onclick=()=>fontChange(-2);by('ps-larger').onclick=()=>fontChange(2);
+by('ps-hide').onclick=()=>{const hidden=document.body.classList.toggle('ps-hide-text');by('ps-hide').setAttribute('aria-pressed',String(hidden));by('ps-hide').textContent=hidden?'Show Text':'Hide Text'};
+by('ps-focus').onclick=()=>{const on=document.body.classList.toggle('ps-focus');by('ps-focus').setAttribute('aria-pressed',String(on));by('ps-focus').textContent=on?'Exit Focus':'Focus'};
+by('ps-full').onclick=async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else{by('ps-focus').click()}}catch(e){if(!document.body.classList.contains('ps-focus'))by('ps-focus').click()}};
+by('ps-share').onclick=async()=>{const u=new URL(location.href);u.searchParams.set('news',currentFolder);try{await navigator.clipboard.writeText(u.href);by('ps-share').textContent='Copied';setTimeout(()=>by('ps-share').textContent='Lesson Link',1600)}catch(e){window.prompt('単元リンクをコピー',u.href)}};
+function fmt(n){if(!Number.isFinite(n))return '--:--';return Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')}
+for(const type of ['natural','slow']){const a=getAudioElement(type),r=by('ps-'+type+'-seek'),t=by('ps-'+type+'-time'),s=by('ps-'+type+'-rate');
+const update=()=>{const ok=Number.isFinite(a.duration)&&a.duration>0;r.disabled=!ok;r.max=ok?a.duration:1;r.value=ok?a.currentTime:0;t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)};
+['loadedmetadata','durationchange','timeupdate','seeking','emptied','ended'].forEach(e=>a.addEventListener(e,update));
+a.addEventListener('loadedmetadata',()=>{a.playbackRate=Number(s.value)});
+a.addEventListener('play',()=>{if(typeof cnnStopVoice==='function')cnnStopVoice()});
+r.addEventListener('input',()=>{if(Number.isFinite(a.duration)){a.currentTime=Number(r.value);update()}});
+s.addEventListener('change',()=>{a.playbackRate=Number(s.value);store.set(type+'Rate',s.value)});
+const saved=store.get(type+'Rate');if([...s.options].some(o=>o.value===saved)){s.value=saved;a.playbackRate=Number(saved)}update()}
+const side=by('sidebar');
+const modeMap={"toggleSlide('point')":"point","showInteractiveLesson(currentFolder)":"interactive","showOriginalTranscript()":"transcript","toggleSlide('newwords')":"newwords","toggleSlide('japanese')":"japanese","toggleSlide('compre')":"compre"};
+function refreshActive(){side.querySelectorAll('button[onclick]').forEach(b=>{const k=modeMap[b.getAttribute('onclick')];if(k){const active=k===activeSlideType;b.classList.toggle('ps-active',active);b.setAttribute('aria-pressed',String(active))}})}
+new MutationObserver(refreshActive).observe(by('interactiveReading'),{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(refreshActive).observe(by('contentLayer'),{attributes:true,attributeFilter:['src','style']});
+side.addEventListener('click',()=>requestAnimationFrame(refreshActive));
+const dlg=by('ps-practice');let words=[],index=0,flipped=false,practiceMode='flash',answered=false;
+const normalized=x=>String(x||'').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+function draw(){const w=words[index];by('ps-practice-progress').textContent=words.length?'NEWS '+currentFolder.slice(4)+'  ·  '+(index+1)+' / '+words.length:'語彙データがありません';by('ps-flash-area').hidden=practiceMode!=='flash';by('ps-quiz-area').hidden=practiceMode!=='quiz';by('ps-word-prev').disabled=index===0;by('ps-word-next').disabled=index>=words.length-1;by('ps-speak-word').disabled=!w;by('ps-flash').disabled=!w;by('ps-flash').textContent=w?(flipped?w.japanese:w.word):'No vocabulary';by('ps-question').textContent=w?(w.question||'日本語：'+w.japanese):'';by('ps-example').textContent=w&&((practiceMode==='flash'&&flipped)||(practiceMode==='quiz'&&answered))?w.example||'':'';by('ps-quiz-answer').disabled=!w;by('ps-flash-mode').classList.toggle('ps-primary',practiceMode==='flash');by('ps-quiz-mode').classList.toggle('ps-primary',practiceMode==='quiz')}
+function reset(){flipped=false;answered=false;by('ps-quiz-answer').value='';by('ps-quiz-feedback').textContent='';draw()}
+by('ps-vocab').onclick=()=>{stopAllAudio();words=(newsData[currentFolder].vocabulary||[]).filter(w=>w.word&&w.japanese);index=0;practiceMode='flash';reset();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','')};
+by('ps-close-practice').onclick=()=>{if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')};
+dlg.addEventListener('close',()=>{if(typeof cnnStopVoice==='function')cnnStopVoice()});
+by('ps-flash').onclick=()=>{flipped=!flipped;draw()};by('ps-flash-mode').onclick=()=>{practiceMode='flash';reset()};by('ps-quiz-mode').onclick=()=>{practiceMode='quiz';reset()};by('ps-word-prev').onclick=()=>{if(index>0){index--;reset()}};by('ps-word-next').onclick=()=>{if(index<words.length-1){index++;reset()}};
+by('ps-speak-word').onclick=()=>{if(words[index]&&typeof cnnSpeak==='function')cnnSpeak(practiceMode==='quiz'?(words[index].example||words[index].answer||words[index].word):words[index].word)};
+by('ps-quiz-form').addEventListener('submit',e=>{e.preventDefault();const w=words[index];if(!w)return;const value=normalized(by('ps-quiz-answer').value);if(!value)return;const answer=w.answer||w.word;answered=true;by('ps-quiz-feedback').textContent=value===normalized(answer)?'Correct! ✓':'Answer: '+answer;draw()});
+window.addEventListener('load',()=>{const requested=new URL(location.href).searchParams.get('news');const savedLesson=store.get('lesson');const k=lessonKeys.includes(requested)?requested:lessonKeys.includes(savedLesson)?savedLesson:lessonKeys[0];if(k!==currentFolder)go(k);else refreshLesson();refreshActive()});
+})();
+</script>
 </body>
 </html>
