@@ -327,6 +327,24 @@ hr{border-top:1px solid var(--ps-line);margin:1px 0}
 @media(max-width:500px){.ps-brand{flex-wrap:wrap;gap:5px}.ps-identity{gap:6px}.ps-mark{width:29px;height:29px}.ps-wordmark{font-size:17px}.ps-top-actions button{font-size:10px}.ps-picker button{width:25px}.ps-picker select{width:79px}.ps-top-actions #ps-full{display:none}.ir-header-actions{justify-content:flex-start}.ir-header{gap:5px}.ir-action{padding:5px 7px;font-size:11px}.ir-guide{font-size:10px}.ps-reading-tools button{min-height:30px;font-size:11px;padding:4px 7px}.ir-english{line-height:1.55}.ps-practice{padding:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+
+<style id="ps-karaoke-style">
+.ps-karaoke-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ps-reading-tools #ps-karaoke-toggle[aria-pressed=true]{background:#e1f5ec;color:#07594b;border-color:#82bfaa}
+#ps-karaoke-status{font-size:10px;color:#506b65;white-space:normal}
+.ir-word.ps-k-done{color:#087b6a}
+.ir-word.ps-k-now{color:#fff;background:#087b6a;border-radius:4px;box-shadow:0 0 0 2px #087b6a;box-decoration-break:clone;-webkit-box-decoration-break:clone;text-decoration:none}
+.ir-sentence.ps-k-sentence{border-color:#83c6b2;background:#f5fbf8}
+.ps-article .ir-sentence.ps-k-sentence{border-bottom-color:#83c6b2;background:#f5fbf8;border-radius:6px}
+.ps-k-cal{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 12px;background:#f0f8f3;border-bottom:1px solid #dbe8e3;flex:none}
+.ps-k-cal[hidden]{display:none!important}
+.ps-k-cal button{border:1px solid #b7d7c9;background:white;color:#06594e;border-radius:7px;padding:7px 10px;min-height:34px;font-size:12px;font-weight:650;cursor:pointer}
+.ps-k-cal button:disabled{opacity:.45;cursor:default}
+.ps-k-cal #ps-k-mark{background:#087b6a;color:white;border-color:#087b6a}
+#ps-k-cal-info{font-size:12px;color:#18342f;flex:1;min-width:140px}
+.ir-word.ps-k-target{outline:2px dashed #087b6a;outline-offset:3px;border-radius:2px}
+@media(max-width:600px){#ps-karaoke-status{font-size:9px}.ps-karaoke-tools{gap:3px}.ps-k-cal{padding:5px 8px}}
+</style>
 </head>
 <body>
 
@@ -386,8 +404,8 @@ hr{border-top:1px solid var(--ps-line);margin:1px 0}
                     </div>
                 </header>
                 <p class="ir-guide">単語をタップ：意味と発音 ／ 日本語訳：文ごとに表示 ／ 英文を選択：語句の意味</p>
-                <div class="ps-reading-tools" aria-label="本文表示設定"><button type="button" id="ps-article" aria-pressed="true">Article</button><button type="button" id="ps-sentences" aria-pressed="false">Sentences</button><button type="button" id="ps-hide" aria-pressed="false">Hide Text</button><span class="ps-tool-spacer"></span><button type="button" id="ps-smaller" aria-label="文字を小さく">A−</button><button type="button" id="ps-larger" aria-label="文字を大きく">A＋</button></div>
-                <div id="irSentenceList" class="ir-sentence-list"></div>
+                <div class="ps-reading-tools" aria-label="本文表示設定"><button type="button" id="ps-article" aria-pressed="true">Article</button><button type="button" id="ps-sentences" aria-pressed="false">Sentences</button><button type="button" id="ps-hide" aria-pressed="false">Hide Text</button><span class="ps-karaoke-tools"><button type="button" id="ps-karaoke-toggle" aria-pressed="true" title="音声に合わせて英文を強調">Karaoke ON</button><button type="button" id="ps-k-cal-open" title="実際の音声に合わせて単語の開始時刻を記録">Sync timing</button><span id="ps-karaoke-status">推定同期</span></span><span class="ps-tool-spacer"></span><button type="button" id="ps-smaller" aria-label="文字を小さく">A−</button><button type="button" id="ps-larger" aria-label="文字を大きく">A＋</button></div>
+                <div id="ps-k-cal" class="ps-k-cal" hidden><select id="ps-k-track" aria-label="同期調整する音声"><option value="natural">Natural</option><option value="slow">Slow</option></select><button type="button" id="ps-k-start">Start timing</button><button type="button" id="ps-k-mark" disabled>Mark word / Space</button><button type="button" id="ps-k-undo" disabled>Undo</button><button type="button" id="ps-k-reset">Reset saved</button><button type="button" id="ps-k-close">Close</button><span id="ps-k-cal-info">音声を再生し、各単語が聞こえた瞬間に Mark word を押してください。全単語の記録後に端末に保存されます。</span></div><div id="irSentenceList" class="ir-sentence-list"></div>
             </section>
             <div id="vocabFallback" class="vocab-fallback" aria-label="Vocabulary"></div>
             <div id="ans1" class="answer-box"></div>
@@ -874,6 +892,50 @@ by('ps-flash').onclick=()=>{flipped=!flipped;draw()};by('ps-flash-mode').onclick
 by('ps-speak-word').onclick=()=>{if(words[index]&&typeof cnnSpeak==='function')cnnSpeak(practiceMode==='quiz'?(words[index].example||words[index].answer||words[index].word):words[index].word)};
 by('ps-quiz-form').addEventListener('submit',e=>{e.preventDefault();const w=words[index];if(!w)return;const value=normalized(by('ps-quiz-answer').value);if(!value)return;const answer=w.answer||w.word;answered=true;by('ps-quiz-feedback').textContent=value===normalized(answer)?'Correct! ✓':'Answer: '+answer;draw()});
 window.addEventListener('load',()=>{const requested=new URL(location.href).searchParams.get('news');const savedLesson=store.get('lesson');const k=lessonKeys.includes(requested)?requested:lessonKeys.includes(savedLesson)?savedLesson:lessonKeys[0];if(k!==currentFolder)go(k);else refreshLesson();refreshActive()});
+})();
+</script>
+
+<script id="ps-karaoke-script">
+(function(){
+'use strict';
+const by=id=>document.getElementById(id), list=by('irSentenceList'), reading=by('interactiveReading'), toggle=by('ps-karaoke-toggle'), status=by('ps-karaoke-status');
+const tracks={natural:getAudioElement('natural'),slow:getAudioElement('slow')};
+const storage={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},remove(k){try{localStorage.removeItem(k)}catch(e){}}};
+let enabled=storage.get('ps-karaoke-enabled')!=='false', track='natural', nodes=[], cards=[], marks=[], frame=0, last=-2, painted=0, currentCard=null, calibration=null, manualScrollUntil=0, wordSignature='', lesson='';
+const sessionTiming=new Map();
+const key=(type)=>'ps-karaoke-v1:'+currentFolder+':'+type;
+const signature=()=>nodes.map(n=>n.textContent).join(' ');
+function clear(){nodes.forEach(n=>n.classList.remove('ps-k-done','ps-k-now','ps-k-target'));cards.forEach(c=>c.classList.remove('ps-k-sentence'));last=-2;painted=0;currentCard=null}
+function refreshNodes(){clear();nodes=Array.from(list.querySelectorAll('.ir-word'));cards=Array.from(list.querySelectorAll('.ir-sentence'));wordSignature=signature();lesson=currentFolder;marks=[];last=-2}
+function exact(type){const k=key(type);let value=sessionTiming.get(k);if(!value){try{value=JSON.parse(storage.get(k)||'null')}catch(e){return null}}if(!value||value.signature!==wordSignature||!Array.isArray(value.starts)||value.starts.length!==nodes.length)return null;const d=tracks[type].duration;if(!Number.isFinite(d)||Math.abs(d-value.duration)>.5)return null;if(value.starts.some((t,i)=>!Number.isFinite(t)||t<0||t>d||(i&&t<=value.starts[i-1])))return null;return value.starts}
+function estimate(type){const d=tracks[type].duration;if(!nodes.length||!Number.isFinite(d)||d<=0)return [];const weights=nodes.map((n,i)=>{const w=n.textContent.toLowerCase();const letters=w.replace(/[^a-z0-9]/g,'').length;let weight=Math.max(.62,Math.min(2.9,.53+letters*.14));if(/^(a|an|the|to|of|and|in|is|for|on|at|as|it|be|by)$/.test(w))weight*=.8;const tail=n.nextSibling?.nodeType===3?n.nextSibling.textContent:'';if(/[.!?]/.test(tail))weight+=1.35;else if(/[,;:]/.test(tail))weight+=.45;return weight});const sum=weights.reduce((a,b)=>a+b,0), lead=Math.min(.35,d*.015), span=Math.max(.01,d-lead-Math.min(.25,d*.01));let elapsed=0;return weights.map(w=>{const t=lead+elapsed/sum*span;elapsed+=w;return t})}
+function rebuild(){const m=exact(track);marks=m||estimate(track);status.textContent=enabled?(m?'調整済み同期':'推定同期 · 音声とずれる場合は調整'):'同期 OFF';last=-2}
+function updateToggle(){toggle.textContent=enabled?'Karaoke ON':'Karaoke OFF';toggle.setAttribute('aria-pressed',String(enabled));if(!enabled){cancelFrame();clear()}rebuild()}
+function cancelFrame(){if(frame){cancelAnimationFrame(frame);frame=0}}
+function scrollTo(n){if(Date.now()<manualScrollUntil||reading.hidden||document.body.classList.contains('ps-hide-text'))return;const nr=n.getBoundingClientRect(), lr=list.getBoundingClientRect();if(nr.top<lr.top+8||nr.bottom>lr.bottom-8){list.scrollTop+=nr.top-lr.top-lr.height*.32}}
+function paint(i){if(i===last)return;const completed=i<0?0:Math.min(nodes.length,i);if(completed>painted){for(let j=painted;j<completed;j++)nodes[j]?.classList.add('ps-k-done')}else if(completed<painted){for(let j=completed;j<painted;j++)nodes[j]?.classList.remove('ps-k-done')}painted=completed;if(last>=0&&last<nodes.length)nodes[last].classList.remove('ps-k-now');if(currentCard)currentCard.classList.remove('ps-k-sentence');currentCard=null;if(i>=0&&i<nodes.length){const n=nodes[i];n.classList.add('ps-k-now');currentCard=n.closest('.ir-sentence');currentCard?.classList.add('ps-k-sentence');scrollTo(n)}last=i}
+function render(){if(!enabled||calibration||reading.hidden||!marks.length)return;const a=tracks[track],t=a.currentTime;if(a.ended){paint(nodes.length);return}if(a.paused&&t<=.001){paint(-1);return}let lo=0,hi=marks.length;while(lo<hi){const mid=(lo+hi)>>1;if(marks[mid]<=t)lo=mid+1;else hi=mid}paint(lo-1)}
+function tick(){frame=0;render();if(enabled&&!calibration&&!tracks[track].paused&&!tracks[track].ended&&!reading.hidden)frame=requestAnimationFrame(tick)}
+function restart(){cancelFrame();tick()}
+function choose(type){if(track!==type){track=type;clear();rebuild()}if(!marks.length)rebuild();restart()}
+toggle.onclick=()=>{enabled=!enabled;storage.set('ps-karaoke-enabled',String(enabled));updateToggle();if(enabled)restart()};
+for(const type of Object.keys(tracks)){const a=tracks[type];a.addEventListener('play',()=>{if(calibration&&calibration.type!==type)abort('音声が切り替わりました。');choose(type)});a.addEventListener('loadedmetadata',()=>{if(track===type){rebuild();restart()}});a.addEventListener('durationchange',()=>{if(track===type){rebuild();restart()}});for(const event of ['pause','seeking','seeked','timeupdate','ended'])a.addEventListener(event,()=>{if(track!==type)return;if(event==='ended'&&calibration){abort('音声が終了しました。全単語を記録してから保存してください。');return}render();if(event==='pause'||event==='ended')cancelFrame();if(event==='seeked'&&!a.paused)restart()});a.addEventListener('emptied',()=>{if(track===type){cancelFrame();clear();marks=[]}})}
+new MutationObserver(()=>{if(calibration)abort('単元または表示が変更されました。');refreshNodes();rebuild();restart()}).observe(list,{childList:true});
+new MutationObserver(()=>{if(reading.hidden){cancelFrame();if(calibration)abort('本文表示が閉じられました。')}else{const playing=Object.keys(tracks).find(k=>!tracks[k].paused&&!tracks[k].ended);if(playing)choose(playing);else restart()}}).observe(reading,{attributes:true,attributeFilter:['hidden']});
+list.addEventListener('wheel',()=>{manualScrollUntil=Date.now()+3000},{passive:true});
+list.addEventListener('touchmove',()=>{manualScrollUntil=Date.now()+3000},{passive:true});
+const panel=by('ps-k-cal'), select=by('ps-k-track'), start=by('ps-k-start'), mark=by('ps-k-mark'), undo=by('ps-k-undo'), info=by('ps-k-cal-info');
+const help='音声を再生し、各単語が聞こえた瞬間に Mark word を押してください。全単語の記録後に端末に保存されます。';
+function controls(){const c=calibration;start.disabled=!!c;select.disabled=!!c;mark.disabled=!c;undo.disabled=!c||!c.starts.length;by('ps-k-reset').disabled=!!c;nodes.forEach(n=>n.classList.remove('ps-k-target'));if(c&&nodes[c.starts.length]){const n=nodes[c.starts.length];n.classList.add('ps-k-target');info.textContent=(c.starts.length+1)+' / '+nodes.length+' · 次の単語: '+n.textContent;scrollTo(n)}}
+function abort(message){if(!calibration)return;const a=tracks[calibration.type];calibration=null;a.pause();controls();info.textContent=message||help;clear();rebuild();restart()}
+by('ps-k-cal-open').onclick=()=>{panel.hidden=!panel.hidden;if(panel.hidden)abort('調整を終了しました。');else{select.value=track;info.textContent=help}};
+by('ps-k-close').onclick=()=>{abort('調整を終了しました。');panel.hidden=true};
+start.onclick=()=>{if(!nodes.length||reading.hidden)return;const type=select.value,a=tracks[type];if(!Number.isFinite(a.duration)||a.duration<=0){info.textContent='音声の読み込み後にもう一度お試しください。';return}stopAllAudio();if(typeof cnnStopVoice==='function')cnnStopVoice();clear();track=type;calibration={type,starts:[],lesson:currentFolder,signature:wordSignature};a.currentTime=0;controls();togglePlayPause(type);a.addEventListener('error',()=>abort('音声を再生できませんでした。'),{once:true})};
+function record(){const c=calibration;if(!c||c.lesson!==currentFolder)return;const a=tracks[c.type];if(a.paused||a.ended){info.textContent='音声を再生中に記録してください。';return}const t=a.currentTime;if(c.starts.length&&t<=c.starts[c.starts.length-1]+.015)return;c.starts.push(t);if(c.starts.length===nodes.length){const val={signature:c.signature,duration:a.duration,starts:c.starts.slice()};sessionTiming.set(key(c.type),val);const saved=storage.set(key(c.type),JSON.stringify(val));calibration=null;a.pause();controls();clear();rebuild();restart();info.textContent=saved?'同期タイミングをこの端末に保存しました。':'同期を現在のセッションに適用しました（端末保存不可）。'}else controls()}
+mark.onclick=record;undo.onclick=()=>{if(calibration&&calibration.starts.length){const c=calibration;const t=c.starts.pop();tracks[c.type].currentTime=Math.max(0,t-.6);controls()}};
+by('ps-k-reset').onclick=()=>{if(calibration)return;const k=key(select.value);sessionTiming.delete(k);storage.remove(k);clear();rebuild();restart();info.textContent='保存済みのタイミングを削除しました。'};
+document.addEventListener('keydown',e=>{if(calibration&&e.code==='Space'&&!e.repeat&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)){e.preventDefault();record()}});
+refreshNodes();updateToggle();
 })();
 </script>
 </body>
