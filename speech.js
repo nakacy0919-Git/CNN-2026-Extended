@@ -106,18 +106,73 @@ function cancelReading(){const r=run;run=null;stopTimer();if(r){clearTimeout(r.r
 function openReadingMode(){cancelReading();if(typeof cnnStopVoice==='function')cnnStopVoice();readEl('readingModal').style.display='flex';readEl('targetText').textContent=newsData[currentFolder]?.transcript||'';setReadingMode('readaloud')}
 function closeReadingModal(){cancelReading();readEl('readingModal').style.display='none'}
 function setReadingMode(mode){if(!['readaloud','shadowing'].includes(mode))return;cancelReading();currentReadMode=mode;const shadow=mode==='shadowing';readEl('btn-readaloud').classList.toggle('active',!shadow);readEl('btn-shadowing').classList.toggle('active',shadow);readEl('shadowing-options').classList.toggle('hidden',!shadow);readEl('ps-shadow-guide').hidden=!shadow;readEl('targetText').hidden=shadow;readEl('ps-r-textbar').hidden=shadow;readEl('ps-headphones-confirm').checked=false;resetMetrics();renderReadingHistory();setButton(false);readingStatus(shadow?'イヤホンを装着して、音声を追いかけながら発声してください。':'Start Reading を押して音読し、Stop で判定します。')}
-function fullSpeech(r){return [r.accumulated,r.final].filter(Boolean).join(' ').trim()}
+// Safari/iPad can replay cumulative transcripts on a new result index or recognition session.
+// Preserve ordinary short repetitions; suppress only long, exact replayed token spans.
+const REPLAY_MIN_WORDS=8;
+function trimRecognitionReplay(text){
+ let value=String(text||'').trim();
+ for(let pass=0;pass<8;pass++){
+  const t=readTokens(value);let removed=false;
+  for(let at=0;at+REPLAY_MIN_WORDS*2<=t.length&&!removed;at++){
+   const max=Math.min(200,Math.floor((t.length-at)/2));
+   for(let len=max;len>=REPLAY_MIN_WORDS;len--){
+    if(t[at].norm!==t[at+len].norm)continue;
+    let k=1;while(k<len&&t[at+k].norm===t[at+len+k].norm)k++;
+    if(k!==len)continue;
+    const from=t[at+len-1].end,to=t[at+2*len-1].end;
+    value=(value.slice(0,from)+value.slice(to)).trim();removed=true;break;
+   }
+  }
+  if(!removed)break;
+ }
+ return value;
+}
+function appendRecognitionText(previous,incoming){
+ const a=String(previous||'').trim(),b=trimRecognitionReplay(incoming);
+ if(!a)return b;if(!b)return a;
+ const x=readTokens(a),y=readTokens(b);let overlap=0;
+ // A cumulative result can contain the entire earlier transcript, not just its tail.
+ if(x.length>=REPLAY_MIN_WORDS&&y.length>=x.length&&x.every((v,j)=>v.norm===y[j].norm))return b;
+ for(let n=Math.min(x.length,y.length,200);n>=REPLAY_MIN_WORDS;n--){
+  if(y.slice(0,n).every((v,j)=>v.norm===x[x.length-n+j].norm)){overlap=n;break}
+ }
+ if(overlap===y.length)return a;
+ const tail=overlap?b.slice(y[overlap].start):b;
+ return trimRecognitionReplay(a+' '+tail);
+}
+function recognitionSnapshot(rows){
+ let value='';for(const [,text] of [...rows.entries()].sort((a,b)=>a[0]-b[0]))value=appendRecognitionText(value,text);return value;
+}
+function fullSpeech(r){return appendRecognitionText(r.accumulated,r.final)}
+function updateRecognitionSnapshot(r,rec,event){
+ if(run!==r||r.rec!==rec)return;
+ // Final slots are keyed by index within this recognition object, never appended on every event.
+ const interim=new Map();
+ for(let i=0;i<event.results.length;i++){
+  const row=event.results[i],text=String(row?.[0]?.transcript||'').trim();
+  if(row.isFinal){if(text)r.finalRows.set(i,text)}
+  else if(text&&!r.finalRows.has(i))interim.set(i,text);
+ }
+ r.final=recognitionSnapshot(r.finalRows);
+ const confirmed=fullSpeech(r),preview=appendRecognitionText(confirmed,recognitionSnapshot(interim));
+ // Interim text is for display only. Do not count it toward final scores.
+ if(!r.speechAt&&(confirmed||preview))r.speechAt=r.startedAt||performance.now();
+ const extra=preview.startsWith(confirmed)?preview.slice(confirmed.length).trim():'';
+ safeSpeechText(confirmed,extra);
+ readEl('ps-r-count').textContent=readTokens(confirmed).length+' words'+(extra?' · 認識中':'');
+}
+
 function displayResult(score,wpm,celebrate=true){readEl('accuracyScore').textContent=String(score);readEl('ps-r-wpm').textContent=String(wpm);readEl('gaugeFill').style.strokeDashoffset=String(126*(1-score/100));const msg=readEl('feedbackMsg');msg.textContent=score>=80?'Excellent!':score>=50?'Good progress. Keep practicing.':'Keep practicing at your own pace.';msg.style.color='#8e183c';if(score>=80&&celebrate){playSuccessChime();if(typeof confetti==='function')confetti({particleCount:45,spread:55,origin:{y:.7},zIndex:2000,colors:['#a51b42','#d4af6b','#fff1d2']})}}
 function showAligned(r,spoken,wpm,save){const a=alignedReading(r.target,spoken,r.folder,readEl('ps-ignore-names').checked);displayResult(a.score,wpm,save);readEl('ps-r-match').textContent=a.matched+' / '+a.total+' 語一致'+(a.ignored?' · '+a.ignored+' 語除外':'');if(r.mode==='readaloud')markReading(readEl('targetText'),r.target,a.target,a.targetState);markReading(readEl('userSpeechText'),spoken,a.heard,a.heardState,true);if(save)storeReadingResult(a.score,wpm,r.mode,readEl('ps-ignore-names').checked);lastReadingResult={r,spoken,wpm};}
-function finish(r){if(run!==r)return;run=null;clearTimeout(r.finalTimer);clearTimeout(r.retryTimer);clearTimeout(r.audioEndTimer);stopTimer();if(r.rec&&!r.recActive){try{r.rec.abort()}catch(e){}}if(r.audio){r.audio.removeEventListener('ended',r.onAudioEnd);r.audio.pause()}const spoken=fullSpeech(r);const end=r.stoppedAt||performance.now();const secs=Math.max(1,(end-(r.speechAt||r.startedAt||end))/1000);setClock(secs);setButton(false);if(r.fatal){readingStatus(r.fatal,true);return}if(!spoken){readingStatus('発話が認識されませんでした。マイクを確認して再度お試しください。',true);return}const wpm=Math.round(spokenWords(spoken).length*60/secs);showAligned(r,spoken,wpm,true);readingStatus(r.mode==='shadowing'?'採点完了。イヤホン使用時の音声認識に基づく参考値です。':'採点完了。単語一致率と認識された語数から算出しています。')}
-function stopRun(r){if(run!==r||r.stopping)return;r.stopping=true;r.stoppedAt=performance.now();clearTimeout(r.retryTimer);clearTimeout(r.audioEndTimer);if(r.audio){r.audio.removeEventListener('ended',r.onAudioEnd);r.audio.pause()}stopTimer();setButton(false,true);readingStatus('Analyzing…');if(r.rec&&r.recActive){try{r.rec.stop()}catch(e){finish(r);return}r.finalTimer=setTimeout(()=>{if(run===r){try{r.rec.abort()}catch(e){}finish(r)}},2500)}else finish(r)}
+function finish(r){if(run!==r)return;run=null;clearTimeout(r.finalTimer);clearTimeout(r.retryTimer);clearTimeout(r.audioEndTimer);stopTimer();if(r.rec){const rec=r.rec;r.rec=null;try{rec.abort()}catch(e){}}if(r.audio){r.audio.removeEventListener('ended',r.onAudioEnd);r.audio.pause()}const spoken=fullSpeech(r);const end=r.stoppedAt||performance.now();const secs=Math.max(1,(end-(r.speechAt||r.startedAt||end))/1000);setClock(secs);setButton(false);if(r.fatal){readingStatus(r.fatal,true);return}if(!spoken){safeSpeechText('');readEl('ps-r-count').textContent='0 words';readingStatus('確定した発話がありません。マイクを確認して再度お試しください。',true);return}const wordCount=readTokens(spoken).length;readEl('ps-r-count').textContent=wordCount+' words';const wpm=Math.round(wordCount*60/secs);showAligned(r,spoken,wpm,true);readingStatus(r.mode==='shadowing'?'採点完了。イヤホン使用時の音声認識に基づく参考値です。':'採点完了。単語一致率と認識された語数から算出しています。')}
+function stopRun(r){if(run!==r||r.stopping)return;r.stopping=true;r.stoppedAt=performance.now();clearTimeout(r.retryTimer);clearTimeout(r.audioEndTimer);if(r.audio){r.audio.removeEventListener('ended',r.onAudioEnd);r.audio.pause()}stopTimer();setButton(false,true);readingStatus('Analyzing…');if(r.rec&&r.recActive){try{r.rec.stop()}catch(e){finish(r);return}if(run===r)r.finalTimer=setTimeout(()=>{if(run===r)finish(r)},2500)}else finish(r)}
 function startAudio(r){if(run!==r||r.stopping||!r.audio||r.audioStarted)return;r.audioStarted=true;r.audio.currentTime=0;r.audio.play().catch(()=>{if(run!==r)return;r.fatal='お手本音声を再生できません。もう一度お試しください。';stopRun(r)})}
-function startRecognition(r){if(run!==r||r.stopping)return;const rec=new RecognitionEngine();r.rec=rec;r.final='';r.recActive=false;rec.lang='en-US';rec.continuous=true;rec.interimResults=true;
-rec.onstart=()=>{if(run!==r||r.rec!==rec)return;r.recActive=true;if(!r.startedAt){r.startedAt=performance.now();elapsedTimer=setInterval(()=>{if(run===r)setClock((performance.now()-(r.speechAt||r.startedAt))/1000)},200)}setButton(true);readingStatus(r.mode==='shadowing'?'お手本を追いかけて発声してください。':'音声を認識中… 終わったら Stop を押してください。');if(r.mode==='shadowing')startAudio(r)};
+function startRecognition(r){if(run!==r||r.stopping)return;const rec=new RecognitionEngine();r.rec=rec;r.final='';r.finalRows=new Map();r.recActive=false;rec.lang='en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+rec.onstart=()=>{if(run!==r||r.rec!==rec){try{rec.abort()}catch(e){}return}if(r.stopping){try{rec.stop()}catch(e){finish(r)}return}r.recActive=true;if(!r.startedAt){r.startedAt=performance.now();elapsedTimer=setInterval(()=>{if(run===r)setClock((performance.now()-(r.speechAt||r.startedAt))/1000)},200)}setButton(true);readingStatus(r.mode==='shadowing'?'お手本を追いかけて発声してください。':'音声を認識中… 終わったら Stop を押してください。');if(r.mode==='shadowing')startAudio(r)};
 rec.onspeechstart=()=>{if(run===r&&!r.speechAt)r.speechAt=performance.now()};
-rec.onresult=e=>{if(run!==r||r.rec!==rec)return;let final='',interim='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript||'';if(e.results[i].isFinal)final+=(final?' ':'')+t;else interim+=(interim?' ':'')+t}r.final=final;if(!r.speechAt&&(final||interim))r.speechAt=r.startedAt||performance.now();const all=fullSpeech(r);safeSpeechText(all,interim);readEl('ps-r-count').textContent=spokenWords([all,interim].join(' ')).length+' words'};
+rec.onresult=e=>updateRecognitionSnapshot(r,rec,e);
 rec.onerror=e=>{if(run!==r||r.rec!==rec)return;if(['aborted','no-speech'].includes(e.error))return;r.fatal=({'not-allowed':'マイクの使用を許可してください。','service-not-allowed':'このブラウザでは音声認識サービスを利用できません。','audio-capture':'マイクを利用できません。','network':'音声認識サービスへの接続に失敗しました。'})[e.error]||'音声認識エラー: '+e.error;stopRun(r)};
-rec.onend=()=>{if(run!==r||r.rec!==rec)return;r.recActive=false;r.accumulated=fullSpeech(r);r.final='';if(r.stopping||r.fatal){finish(r);return}if(r.retries<3){r.retries++;r.retryTimer=setTimeout(()=>startRecognition(r),250)}else{r.fatal='音声認識が途中で停止しました。もう一度お試しください。';stopRun(r)}};
+rec.onend=()=>{if(run!==r||r.rec!==rec)return;r.recActive=false;r.accumulated=fullSpeech(r);r.final='';r.finalRows.clear();r.rec=null;if(r.stopping||r.fatal){finish(r);return}if(r.retries<3){r.retries++;r.retryTimer=setTimeout(()=>startRecognition(r),250)}else{r.fatal='音声認識が途中で停止しました。もう一度お試しください。';stopRun(r)}};
 try{rec.start()}catch(e){r.fatal='音声認識を開始できません。';finish(r)}}
 function toggleReading(){if(run){stopRun(run);return}if(!RecognitionEngine){readingStatus('このブラウザは音声認識に対応していません。対応する Safari / Chrome をお試しください。',true);return}if(currentReadMode==='shadowing'&&!readEl('ps-headphones-confirm').checked){readingStatus('採点するにはイヤホンを装着し、確認欄にチェックしてください。',true);return}if(typeof cnnStopVoice==='function')cnnStopVoice();if(typeof stopAllAudio==='function')stopAllAudio();enableSuccessAudio();resetMetrics();const mode=currentReadMode,r={mode,folder:currentFolder,target:readEl('targetText').textContent,accumulated:'',final:'',retries:0,stopping:false,recActive:false,startedAt:0,speechAt:0,audio:null,audioStarted:false};run=r;
 if(mode==='shadowing'){const type=document.querySelector('input[name="shadowSpeed"]:checked')?.value||'natural';r.audio=getAudioElement(type);if(!r.audio){r.fatal='お手本音声が見つかりません。';finish(r);return}r.onAudioEnd=()=>{if(run===r){readingStatus('最後の語を発声してください。');r.audioEndTimer=setTimeout(()=>stopRun(r),800)}};r.audio.addEventListener('ended',r.onAudioEnd)}
