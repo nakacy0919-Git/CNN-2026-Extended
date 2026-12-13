@@ -35,6 +35,7 @@ function enableSuccessAudio() {
 }
 
 function playSuccessChime() {
+    if(window.psEffects){window.psEffects.play('correct');return;}
     if (!successAudioContext || successAudioContext.state !== 'running') return;
     const now = successAudioContext.currentTime;
     [523.25, 659.25, 783.99].forEach((frequency, index) => {

@@ -35,8 +35,8 @@ function stop(){serial++;locked=true;clearTimeout(timer);cancelAnimationFrame(ra
 function show(s){state=s;dialog.dataset.stage=s;for(const n of ['setup','play','result'])$('wr-'+n).hidden=n!==s}
 function selectMode(m){mode=m;dialog.dataset.mode=m;$('wr-title').textContent=m==='rush'?'Word Rush':'Word Drop';$('wr-rush').setAttribute('aria-pressed',String(m==='rush'));$('wr-drop').setAttribute('aria-pressed',String(m==='drop'));$('wr-tagline').textContent=m==='rush'?'Every word counts.':'Catch the right word.';$('wr-description').textContent=m==='rush'?'余分な操作なし。単語を4方向から思い出す。':'カードがゴールドラインに届く前に正解をタップ。';$('wr-limit').querySelector('[value="0"]').disabled=m==='drop';if(m==='drop'&&$('wr-limit').value==='0')$('wr-limit').value='5'}
 function open(){stop();if(typeof stopAllAudio==='function')stopAllAudio();if(typeof cnnStopVoice==='function')cnnStopVoice();lesson=currentFolder;const s=load('ps-wr-settings',{});for(const k of ['count','limit'])if([...$('wr-'+k).options].some(o=>o.value===String(s[k])))$('wr-'+k).value=String(s[k]);$('wr-voice').checked=s.voice!==false;$('wr-sound').checked=s.sound!==false;selectMode('rush');show('setup');if(!dialog.open)dialog.showModal()}
-function prepareAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(settings.sound&&C){audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}}catch(e){}}
-function sound(ok,special){if(!settings.sound||audioCtx?.state!=='running')return;try{const a=audioCtx;const notes=ok?(special?[523,659,784,1047]:[659,988]):[330,262];notes.forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.06;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.065,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.21)})}catch(e){}}
+function prepareAudio(){window.psEffects?.unlock();try{const C=window.AudioContext||window.webkitAudioContext;if(settings.sound&&C){audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})}}catch(e){}}
+function sound(ok,special){if(settings.sound)window.psEffects?.play(ok?(special?'combo':'correct'):'wrong')}
 function say(text,done){stopVoice();if(!settings.voice||!hasVoice()){done(false);return}const u=new SpeechSynthesisUtterance(text);voice=u;u.lang='en-US';u.rate=.94;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^en-US/i.test(x.lang))||voices.find(x=>/^en/i.test(x.lang));if(v)u.voice=v;function end(ok){if(voice!==u)return;clearTimeout(voiceTimer);voice=null;done(ok)}u.onend=()=>end(true);u.onerror=()=>end(false);voiceTimer=setTimeout(()=>{end(false);try{speechSynthesis.cancel()}catch(e){}},5000);try{speechSynthesis.speak(u)}catch(e){end(false)}}
 function required(item){return enabledKinds.filter(k=>k!=='spell'||item.spell)}
 function mastery(){let total=0,passed=0,mastered=0;for(const i of items){const r=required(i);total+=r.length;passed+=r.filter(k=>i.pass.has(k)).length;if(r.every(k=>i.pass.has(k)))mastered++}return {total,passed,mastered,rate:total?Math.round(100*passed/total):0}}
@@ -67,7 +67,7 @@ function fitDropCards(){
   const label=card.querySelector('span');if(!label)continue;
   label.style.fontSize='';
   // Choose initial type size using available lane width and text length.
-  const width=Math.max(24,card.clientWidth-18),len=Array.from(label.textContent||'').length;
+  const width=Math.max(24,card.clientWidth-24),len=Array.from(label.textContent||'').length;
   const nominal=Math.min(25,Math.max(15,width*.104));
   let size=len>42?Math.min(nominal,19):len>22?Math.min(nominal,21):nominal;
   const min=width<90?10:12;
