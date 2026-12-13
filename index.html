@@ -408,13 +408,75 @@ body{padding:8px;gap:6px}
 @media(max-width:500px){body{padding:4px;gap:4px}.ps-brand{min-height:38px;padding:5px 7px;flex-wrap:nowrap}.ps-wordmark{font-size:16px}.ps-edition{font-size:8px}.ps-mark{width:27px;height:27px}.ps-top-actions #ps-share{display:none}.ps-top-actions button{min-height:27px}.ps-nav-shell{min-height:29px}.nav-container{height:30px;min-height:30px}.ps-picker select,.ps-picker button{height:29px}.ir-header{padding:9px 12px}.ir-title{font-size:22px}.ps-main-tools .btn{font-size:10px;min-height:30px}.ps-player-modes button{min-height:25px;font-size:10px}.ps-article-note{font-size:9px;padding:4px 10px}.ps-player-time{font-size:9px}}
 @media(max-height:550px) and (orientation:landscape){.ps-brand{min-height:33px;padding:3px 7px}.ps-mark{width:24px;height:24px}.ps-wordmark{font-size:16px}.ps-edition{font-size:8px}.nav-container{height:28px;min-height:28px}.ps-picker button,.ps-picker select{height:28px}.sidebar{width:205px;min-width:180px;gap:4px;padding:4px}.ps-player{gap:2px;padding:4px}.ps-player-modes button{min-height:23px}.ps-player-actions button,.ps-player-actions #ps-unified-play{min-height:25px}.ps-player-sub button{min-height:22px}.ps-main-tools{grid-template-columns:1fr 1fr;gap:3px}.ps-main-tools .ps-group-title,.ps-main-tools .ps-answers{grid-column:1/-1}.ps-main-tools .btn{font-size:10px;min-height:26px;padding:3px 4px}.ir-header{padding:8px 15px}.ir-title{font-size:22px}.ir-sentence-list{padding:8px 16px;line-height:1.5}}
 </style>
+
+<style id="ps-ruby-gold">
+:root{
+ --ps-gold:#d6b16b;--ps-gold-light:#f8e7b5;--ps-ruby:#8d173b;
+ --ps-line:#eadde0;--ps-soft:#fbecf0;
+ --ps-grad:linear-gradient(116deg,#72102f 0%,#a71642 42%,#c52c50 75%,#8d1436 100%);
+}
+body{background:radial-gradient(ellipse at 0 0,#f1d9e0 0%,transparent 44%),linear-gradient(135deg,#fbf6f4,#f4e9ec);padding:8px;gap:6px}
+.ps-brand{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 22% -90%,#e65b66 0%,transparent 68%),linear-gradient(112deg,#400b22 0%,#75102f 25%,#a81b43 55%,#7c1438 83%,#4e102a 100%);
+ border:1px solid #a8505f;border-bottom:1px solid #cba269;
+ box-shadow:inset 0 1px 0 #f8cfaa26,0 3px 10px #4f11281c;
+ min-height:46px;padding:6px 12px;
+}
+.ps-brand::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 130' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='a'%3E%3Cstop stop-color='%23e4b780' stop-opacity='.03'/%3E%3Cstop offset='.6' stop-color='%23f5cf8b' stop-opacity='.25'/%3E%3Cstop offset='1' stop-color='%23f5cf8b' stop-opacity='.06'/%3E%3C/linearGradient%3E%3Cpattern id='p' width='26' height='26' patternUnits='userSpaceOnUse'%3E%3Cpath d='M13 0L26 13 13 26 0 13Z M13 6L20 13 13 20 6 13Z' fill='none' stroke='%23f3d4a1' stroke-opacity='.09' stroke-width='.7'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M410 130L655 0H930L685 130Z' fill='%23eb7393' fill-opacity='.055'/%3E%3Cpath d='M728 130L970 0H1200V130Z' fill='%232a0617' fill-opacity='.25'/%3E%3Cpath d='M725 0H1200V130H725Z' fill='url(%23p)'/%3E%3Cg fill='none' stroke='url(%23a)' stroke-width='.9'%3E%3Cpath d='M300 150Q590 -70 1210 8'/%3E%3Cpath d='M320 150Q610 -56 1210 22'/%3E%3Cpath d='M340 150Q630 -42 1210 36'/%3E%3Cpath d='M360 150Q650 -28 1210 50'/%3E%3Cpath d='M380 150Q670 -14 1210 64'/%3E%3Cpath d='M400 150Q690 0 1210 78'/%3E%3Cpath d='M420 150Q710 14 1210 92'/%3E%3Cpath d='M440 150Q730 28 1210 106'/%3E%3Cpath d='M460 150Q750 42 1210 120'/%3E%3C/g%3E%3Cpath d='M820 130L1065 0M831 130L1076 0M1050 130L1200 50' fill='none' stroke='%23e8bb72' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E");
+ background-size:cover;background-position:center;
+}
+.ps-brand::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#ba8647 22%,#fae6ac 50%,#c48f4e 77%,transparent);opacity:.85}
+.ps-identity,.ps-top-actions{position:relative;z-index:1}
+.ps-identity{gap:10px}
+.ps-mark{width:36px;height:36px;border-radius:8px;border:1px solid #e2b975;background:linear-gradient(145deg,#a8455a55,#2a061c66);color:#f3d79a;box-shadow:inset 0 1px 0 #fff0c22b}
+.ps-mark svg{width:25px;height:25px;filter:drop-shadow(0 1px 1px #36091f)}
+.ps-wordmark{
+ font-family:Georgia,"Times New Roman",serif;font-size:clamp(23px,2.25vw,32px);font-weight:700;letter-spacing:-.04em;line-height:1;
+ color:#f6d995;background:linear-gradient(180deg,#fff1c6 5%,#e8c37a 40%,#bc8842 52%,#f8e1a2 82%,#e8bb74 100%);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px #32091b80);
+}
+.ps-edition{margin-top:3px;color:#fae6c1;font-size:9px;font-weight:650;letter-spacing:.15em}
+.ps-top-actions button{color:#fff0d7;border:1px solid #e3b77a55;background:#30091926;box-shadow:inset 0 1px 0 #fff0cc10;border-radius:6px}
+.ps-top-actions button:hover,.ps-top-actions button[aria-pressed=true]{background:#f9e5be;color:#6f1231;border-color:#f9e5be}
+.nav-btn{background:linear-gradient(180deg,#fff,#fffbf9);border-color:#e5d5d9;box-shadow:0 1px 1px #65203608}
+.nav-btn.active{background:linear-gradient(125deg,#7e1234,#b62149 70%,#8e1539);border:1px solid #b57761;box-shadow:inset 0 1px 0 #e4c18a4d;color:#fff5e4}
+.app-container{border-color:#e4d3d7;border-radius:12px;box-shadow:0 4px 18px #57112a0a}
+.sidebar{background:radial-gradient(ellipse at 100% 0,#f6e3e9,transparent 60%),linear-gradient(180deg,#fffafa,#fcf8f6);border-left:1px solid #eadde0}
+.ps-player{position:relative;background:linear-gradient(152deg,#fffdfb,#fff8f7);border:1px solid #e1c8c7;box-shadow:0 2px 5px #6a18300a}
+.ps-player::before{content:"";position:absolute;left:12px;right:12px;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#d7b176,transparent);pointer-events:none}
+.ps-player-modes{background:#f4e4e9}
+.ps-player-modes button[aria-pressed=true]{color:#92193c;border:1px solid #e5d0ca}
+.ps-player-actions #ps-unified-play,.sidebar .ps-main-tools .btn-reading{
+ background:radial-gradient(ellipse at 50% 0,#e56b7550,transparent 70%),var(--ps-grad);
+ color:#fff6e8;border:1px solid #bd8a62;box-shadow:inset 0 1px 0 #f4d3a846,0 2px 4px #65152b16;
+}
+.ps-main-tools .btn{background:linear-gradient(180deg,#fff,#fffcfa);border-color:#e7d8d9}
+.ps-main-tools .btn .ps-tool-icon{color:#9c2445}
+.sidebar .ps-main-tools .btn-reading .ps-tool-icon{color:#f4d598}
+.ps-main-tools .btn[aria-pressed=true]{background:linear-gradient(110deg,#f7e2e8,#fff7f5);border-color:#d4a2aa;box-shadow:inset 3px 0 #a51b42}
+.ps-main-tools .ps-group-title{display:flex;align-items:center;gap:8px;color:#845663;letter-spacing:.14em}
+.ps-main-tools .ps-group-title::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#d7b176,#e8d8d9,transparent)}
+.ir-header{position:relative;background:linear-gradient(105deg,#fffaf8 0%,white 65%);border-bottom:1px solid #eadde0}
+.ir-header::after{content:"";position:absolute;bottom:-1px;left:clamp(17px,3vw,48px);width:66px;height:2px;background:linear-gradient(90deg,#a11b41,#d7b176);pointer-events:none}
+.ir-eyebrow{color:#a31c43;letter-spacing:.17em}
+.ir-title{color:#35212a}
+.ir-sentence-list{background:white}
+.ps-article-note{background:#fffcfb}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){.ps-wordmark{background:none;color:#f6d995;-webkit-text-fill-color:currentColor}}
+@media(max-width:900px){.ps-wordmark{font-size:25px}.ps-mark{width:32px;height:32px}.ps-edition{font-size:8px;letter-spacing:.1em}}
+@media(max-width:500px){body{padding:4px;gap:4px}.ps-brand{min-height:38px;padding:5px 7px}.ps-identity{gap:6px}.ps-wordmark{font-size:20px}.ps-mark{width:27px;height:27px}.ps-mark svg{width:20px;height:20px}.ps-edition{font-size:7px;letter-spacing:.07em}.ps-top-actions button{font-size:10px}}
+@media(max-height:550px) and (orientation:landscape){.ps-brand{min-height:33px;padding:3px 7px}.ps-mark{width:24px;height:24px}.ps-mark svg{width:18px;height:18px}.ps-wordmark{font-size:19px}.ps-edition{font-size:7px}.ps-top-actions button{min-height:26px}}
+</style>
 </head>
 <body>
 
 
     <!-- ナビゲーション -->
     <header class="ps-brand">
-      <div class="ps-identity"><span class="ps-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 5.5h8l1 2 1-2h8v13h-8l-1 2-1-2H3z"/><path d="M12 8v12M6 10h3M6 13h3M15 10h3M15 13h3"/></svg></span><div><div class="ps-wordmark">PowerSlide</div><div class="ps-edition">CNN WORKBOOK · EXTENDED COURSE 2026</div></div></div>
+      <div class="ps-identity"><span class="ps-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 5.5c3.7-.8 6.2-.3 9 1.6 2.8-1.9 5.3-2.4 9-1.6v12.8c-3.7-.8-6.2-.3-9 1.7-2.8-2-5.3-2.5-9-1.7z"/><path d="M12 7.1V20M6 9.6l3.2.5M6 13l3.2.5M15 10.1l3-.5M15 13.5l3-.5"/><path d="M12 1.7v2M22 3l-1.3 1.4M2 3l1.3 1.4" stroke-width="1.1"/></svg></span><div><div class="ps-wordmark">PowerSlide</div><div class="ps-edition">CNN WORKBOOK · EXTENDED COURSE 2026</div></div></div>
       <div class="ps-top-actions"><button id="ps-share" type="button" title="この単元のリンクをコピー">Lesson Link</button><button id="ps-focus" type="button" aria-pressed="false" title="本文を拡大表示">Focus</button><button id="ps-full" type="button" title="全画面表示">Full Screen</button></div>
     </header>
     <div class="ps-nav-shell"><div class="ps-picker"><button id="ps-prev" type="button" aria-label="前の単元">‹</button><select id="ps-lesson" aria-label="単元を選択"></select><button id="ps-next" type="button" aria-label="次の単元">›</button></div>
