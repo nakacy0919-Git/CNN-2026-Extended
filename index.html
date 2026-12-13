@@ -470,6 +470,73 @@ body{background:radial-gradient(ellipse at 0 0,#f1d9e0 0%,transparent 44%),linea
 @media(max-width:500px){body{padding:4px;gap:4px}.ps-brand{min-height:38px;padding:5px 7px}.ps-identity{gap:6px}.ps-wordmark{font-size:20px}.ps-mark{width:27px;height:27px}.ps-mark svg{width:20px;height:20px}.ps-edition{font-size:7px;letter-spacing:.07em}.ps-top-actions button{font-size:10px}}
 @media(max-height:550px) and (orientation:landscape){.ps-brand{min-height:33px;padding:3px 7px}.ps-mark{width:24px;height:24px}.ps-mark svg{width:18px;height:18px}.ps-wordmark{font-size:19px}.ps-edition{font-size:7px}.ps-top-actions button{min-height:26px}}
 </style>
+
+<style id="ps-studio-v3">
+:root{--ps-ruby:#911537;--ps-metal:#d4af6b}
+.ps-player{padding:10px;gap:9px}.ps-player-actions{grid-template-columns:1fr 1.25fr 1fr;gap:7px}
+.ps-player-actions button{display:flex;align-items:center;justify-content:center;gap:3px;min-height:44px;border-radius:10px}
+.ps-player-actions button svg{width:20px;height:20px}
+.ps-player-actions #ps-unified-play{min-height:48px;border-radius:12px}
+.ps-player-actions #ps-unified-play svg{width:27px;height:27px}
+.ps-player-sub button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px}.ps-player-sub svg{width:14px;height:14px}
+.ps-player-modes button{min-height:34px}
+.ps-main-tools{gap:6px}.ps-main-tools .btn{min-height:41px;padding:8px 10px;font-size:13px}
+.ps-v-chevron{margin-left:auto;color:#9b3150}.ps-v-sub{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 0 4px 8px;border-left:2px solid #cba36c}
+.ps-v-sub[hidden]{display:none!important}.ps-v-sub button{min-height:32px;border:1px solid #e5cdd1;background:#fff8f5;color:#81213e;font-size:11px;font-weight:650;border-radius:7px;cursor:pointer}
+.ps-v-sub button:hover{background:#f7e4e8}
+#ps-slide-frame{display:none;position:absolute;inset:0;z-index:1;box-sizing:border-box;padding:clamp(8px,1.5vw,22px);background:radial-gradient(ellipse at 10% 0%,#bb365c,transparent 55%),linear-gradient(120deg,#481023,#861436 54%,#4e102a)}
+#ps-slide-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(130deg,transparent 0 19px,#e3ba7914 20px,transparent 21px 40px)}
+.ps-paper{position:relative;height:100%;background:#fff;border:1px solid #dbb877;border-radius:12px;box-sizing:border-box;box-shadow:0 4px 14px #2a06192b;overflow:hidden}
+.ps-slide-heading{padding:clamp(8px,1.4vw,20px) clamp(12px,2.2vw,32px);border-bottom:1px solid #eadde0;background:linear-gradient(105deg,#fffaf8,white)}
+#ps-slide-category{color:#a31c43;font-size:clamp(10px,1.3vw,15px);font-weight:750;letter-spacing:.12em}
+#ps-slide-title{color:#35212a;font-size:clamp(20px,3vw,42px);margin:4px 0 0;font-weight:750;letter-spacing:-.035em;line-height:1.13}
+.main-screen.ps-image-mode #bgLayer{visibility:hidden}
+.main-screen.ps-image-mode #ps-slide-frame{display:block}
+.main-screen.ps-image-mode #contentLayer{object-fit:contain;object-position:center;top:19%;left:4%;width:92%;height:77%;z-index:2}
+.main-screen.ps-image-mode .vocab-fallback{top:19%;left:4%;width:92%;height:77%}
+.main-screen.ps-image-mode .answer-box{background:#e8c77620;border:2px solid #a71b43;box-shadow:0 0 0 1px #d4af6b55;border-radius:5px;box-sizing:border-box;pointer-events:none;z-index:12}
+.ps-reading-studio.modal-content{padding:0;gap:0;height:min(94dvh,900px);width:min(96vw,1350px);border:1px solid #d5b477;overflow:hidden;background:#fffdfb}
+.ps-r-head{position:relative;display:flex;justify-content:space-between;align-items:center;flex:none;padding:12px 20px;background:radial-gradient(ellipse at 20% 0,#a72e4e,transparent 70%),linear-gradient(120deg,#4f0c26,#94163c,#591027);color:#f4dca4;border-bottom:1px solid #d4af6b}
+.ps-r-head .reading-heading{color:#f8e5b7;font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);margin:2px 0 0;font-weight:700}
+.ps-r-kicker{font-size:10px;letter-spacing:.16em;font-weight:750;color:#9b596a}.ps-r-head .ps-r-kicker{color:#e2c087}
+.ps-r-head .close-btn{position:static;color:#f8e5b7;border:1px solid #d4af6b80;border-radius:8px;width:36px;height:36px;display:grid;place-items:center;padding:0}
+.ps-reading-studio .mode-selector{margin:10px 18px;gap:6px;display:grid;grid-template-columns:1fr 1fr}
+.ps-reading-studio .btn-mode{min-height:40px;background:#f6eeef;color:#5b3943;border:1px solid #eadde0;font-size:14px}
+.ps-reading-studio .btn-mode.active{background:linear-gradient(115deg,#791333,#b6274e);color:#fff5e5;border-color:#c69a68}
+.ps-reading-studio .btn-mode svg{width:18px;height:18px}
+.ps-r-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,29%);flex:1;min-height:0;gap:13px;padding:0 18px 10px}
+.ps-r-left{display:flex;flex-direction:column;min-height:0;gap:6px;min-width:0}
+.ps-r-textbar{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:750;letter-spacing:.12em;color:#865263}
+.ps-r-textbar[hidden],.ps-shadow-guide[hidden],#targetText[hidden]{display:none!important}
+.ps-r-textbar button{background:white;border:1px solid #e3cdd2;border-radius:6px;min-height:28px;color:#9a1e45;font-weight:700;cursor:pointer}
+.ps-reading-studio .transcript-display{font-family:Georgia,"Times New Roman",serif;font-size:var(--ps-r-font,clamp(23px,2.5vw,38px));line-height:1.62;font-weight:400;background:white;color:#30262a;border:1px solid #eadde0;border-radius:10px;padding:clamp(10px,1.5vw,20px);flex:1;min-height:0;overflow:auto}
+.ps-r-rec-label{display:flex;justify-content:space-between;color:#8e5264;font-size:10px;letter-spacing:.12em;font-weight:750}
+.ps-reading-studio .user-speech-display{background:#fff4f6;border:1px solid #ecd0d8;color:#6d2942;font-size:15px;min-height:42px;max-height:15dvh;margin:0;padding:8px;overflow:auto}
+.ps-r-results{display:flex;flex-direction:column;min-height:0;justify-content:center;border:1px solid #e6d5d7;border-radius:12px;background:radial-gradient(ellipse at 50% 0,#f9e9e9,transparent 65%),#fffdfb;padding:12px;gap:7px;overflow:auto;text-align:center}
+.ps-reading-studio .result-area{display:block!important;margin:0;text-align:center}.ps-reading-studio .gauge-container{width:min(100%,235px);margin:4px auto 0}
+.ps-reading-studio .gauge-svg{display:block}.ps-reading-studio .gauge-bg{stroke:#efdee3;stroke-width:8}.ps-reading-studio .gauge-fill{stroke:url(#ps-r-gold);stroke-width:8}
+.ps-reading-studio .gauge-text{bottom:0;color:#8f183c;font-size:clamp(38px,5.5vw,74px);font-variant-numeric:tabular-nums;letter-spacing:-.055em;font-weight:800}
+.ps-reading-studio .gauge-text small{font-size:.36em;letter-spacing:0;margin-left:3px}
+.ps-r-metric-label{font-size:10px;letter-spacing:.15em;font-weight:750;color:#8e5264;margin:7px 0}
+.ps-r-wpm{border-top:1px solid #ecdcdf;border-bottom:1px solid #ecdcdf;padding:7px 0;display:flex;justify-content:center;align-items:baseline;gap:7px}
+.ps-r-wpm strong{font-size:clamp(29px,4vw,55px);line-height:1;color:#34242b;font-variant-numeric:tabular-nums}.ps-r-wpm span{font-size:12px;color:#9b596a;font-weight:750}
+.ps-reading-studio .feedback-msg{font-size:12px;line-height:1.4;margin:7px 0}.ps-r-note{font-size:11px;color:#795963;line-height:1.5}
+.ps-reading-studio .reading-history{text-align:left;font-size:10px}.ps-reading-studio .history-bars{height:35px}.ps-reading-studio .history-bar{max-width:28px}
+.ps-r-footer{display:grid;grid-template-columns:1fr minmax(130px,220px) 70px;align-items:center;gap:10px;padding:10px 18px;border-top:1px solid #eadde0;background:#fffbf9;flex:none}
+.ps-reading-studio .btn-mic{width:100%;min-height:42px;border:1px solid #be9366;border-radius:10px;background:linear-gradient(115deg,#7a1233,#b5264c);color:#fff3db;font-size:15px;box-shadow:0 2px 5px #65152b16}
+.ps-reading-studio .btn-mic svg{width:19px;height:19px}.ps-reading-studio .btn-mic:disabled{opacity:.5;cursor:default}
+.ps-r-elapsed{font-variant-numeric:tabular-nums;font-weight:750;color:#8c2646;text-align:center}
+.ps-shadow-guide{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#fffaf8;border:1px solid #eadde0;border-radius:10px;padding:10px;overflow:auto}
+.ps-headphone-mark{background:#f7e7eb;border:1px solid #dfc0ca;color:#a11b43;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;flex:none}.ps-headphone-mark svg{width:38px;height:38px}
+.ps-shadow-guide h3{font-family:Georgia,serif;font-size:clamp(21px,3vw,34px);margin:9px 0;color:#8d173b}
+.ps-shadow-guide p{margin:5px 0;line-height:1.6;font-size:13px}
+.ps-shadow-guide #shadowing-options{display:flex;gap:15px;font-size:13px;margin:6px 0}
+.ps-headphone-confirm{font-size:12px;font-weight:700;color:#6d2942}.ps-headphone-confirm input{accent-color:#a11b43}
+@media(max-height:740px){.ps-main-tools{gap:4px}.ps-main-tools .btn{min-height:36px;padding:6px 8px}.ps-player{padding:7px;gap:5px}.ps-player-actions button{min-height:36px}.ps-player-actions #ps-unified-play{min-height:40px}.ps-player-sub button{min-height:27px}.ps-player-modes button{min-height:29px}.ps-v-sub button{min-height:27px}.ps-r-head{padding:8px 16px}.ps-reading-studio .mode-selector{margin:6px 14px}.ps-r-work{padding:0 14px 6px;gap:8px}.ps-r-footer{padding:7px 14px}.ps-r-results{padding:7px;gap:3px}.ps-reading-studio .gauge-container{width:min(100%,180px)}}
+@media(orientation:portrait) and (max-width:900px){.ps-main-tools .btn{min-height:35px;font-size:11px}.ps-v-sub{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:3px;border:0}.ps-v-sub button{font-size:10px;padding:2px}.ps-r-work{grid-template-columns:minmax(0,1fr) minmax(150px,30%)}}
+@media(max-width:600px){.ps-r-work{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:5px;padding:0 8px 5px}.ps-r-results{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;padding:6px;max-height:25dvh}.ps-r-results>.ps-r-kicker{display:none}.ps-reading-studio .gauge-container{width:90px}.ps-reading-studio .gauge-text{font-size:29px}.ps-r-wpm{padding:2px}.ps-r-wpm strong{font-size:25px}.ps-r-metric-label{margin:2px}.ps-reading-studio .feedback-msg,.ps-r-results .ps-r-note{display:none}.ps-r-footer{grid-template-columns:1fr 100px 43px;padding:6px;gap:5px}.ps-r-footer .reading-status{font-size:10px}.ps-reading-studio .transcript-display{font-size:var(--ps-r-font,20px);line-height:1.5}.ps-reading-studio .mode-selector{margin:5px 8px}.ps-shadow-guide .ps-headphone-mark{width:40px;height:40px}.ps-headphone-mark svg{width:25px;height:25px}.ps-shadow-guide p{font-size:11px}.ps-shadow-guide h3{font-size:20px}}
+@media(max-height:550px) and (orientation:landscape){.sidebar{gap:3px;padding:4px}.ps-player{gap:2px;padding:4px}.ps-player-actions button,.ps-player-actions #ps-unified-play{min-height:28px}.ps-player-sub button{min-height:23px}.ps-main-tools .btn{min-height:26px;font-size:10px}.ps-v-sub{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));padding:0}.ps-v-sub button{font-size:9px;min-height:23px}.ps-r-head{padding:4px 12px}.ps-r-head .reading-heading{font-size:20px}.ps-reading-studio .mode-selector{margin:4px 12px}.ps-reading-studio .btn-mode{min-height:28px;padding:3px}.ps-r-footer{padding:4px 12px}.ps-reading-studio .btn-mic{min-height:30px}.ps-reading-studio .gauge-container{width:100px}.ps-reading-studio .gauge-text{font-size:30px}.ps-r-wpm strong{font-size:25px}.ps-reading-studio .history-bars{height:18px}.ps-r-work{padding:0 10px 4px}}
+</style>
 </head>
 <body>
 
@@ -508,7 +575,7 @@ body{background:radial-gradient(ellipse at 0 0,#f1d9e0 0%,transparent 44%),linea
     <div class="app-container" id="appContainer">
         <!-- メイン画面 -->
         <div class="main-screen" id="mainScreen">
-            <img id="bgLayer" src="" alt="Background">
+            <img id="bgLayer" src="" alt="Background"><div id="ps-slide-frame" aria-hidden="true"><div class="ps-paper"><div class="ps-slide-heading"><div id="ps-slide-category"></div><h2 id="ps-slide-title"></h2></div></div></div>
             <img id="contentLayer" src="" alt="Content">
             <section id="interactiveReading" aria-label="Interactive English transcript" hidden>
                 <header class="ir-header">
@@ -542,8 +609,8 @@ body{background:radial-gradient(ellipse at 0 0,#f1d9e0 0%,transparent 44%),linea
 
         <!-- サイドバー -->
         <div class="sidebar" id="sidebar">
-  <section class="ps-player" aria-label="Listening player"><div class="ps-player-modes"><button type="button" id="ps-u-natural" aria-pressed="true">Natural</button><button type="button" id="ps-u-slow" aria-pressed="false">Slow</button></div><input type="range" class="ps-player-track" id="ps-u-seek" min="0" max="1" value="0" step=".05" aria-label="再生位置" disabled><div class="ps-player-time"><span id="ps-u-time">0:00 / --:--</span><select id="ps-u-rate" aria-label="再生速度"><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></div><div class="ps-player-actions"><button id="ps-u-back" type="button" aria-label="5秒戻る">↶ 5s</button><button id="ps-unified-play" type="button" aria-label="再生">▶</button><button id="ps-u-forward" type="button" aria-label="5秒進む">5s ↷</button></div><div class="ps-player-sub"><button id="ps-u-stop" type="button">■ Stop</button><button id="ps-unified-loop" type="button" aria-pressed="false">A–B Repeat</button></div><div id="ps-u-status" class="audio-status" role="status"></div></section>
-  <section class="ps-main-tools" aria-label="Learning tools"><div class="ps-group-title">LEARNING TOOLS</div><button class="btn" type="button" data-ps-mode="interactive"><span class="ps-tool-icon">≡</span>Text / Listening</button><button class="btn" type="button" data-ps-mode="point"><span class="ps-tool-icon">◎</span>Get the Point</button><button class="btn" type="button" data-ps-mode="newwords"><span class="ps-tool-icon">Aa</span>Vocabulary</button><button class="btn" type="button" data-ps-mode="compre"><span class="ps-tool-icon">✓</span>Comprehension</button><div class="ps-answers" id="ps-u-answers" hidden><button type="button" id="ps-u-a1">Answer 1</button><button type="button" id="ps-u-a2">Answer 2</button></div><button class="btn btn-reading" id="ps-u-reading" type="button"><span class="ps-tool-icon">◉</span>Reading / Shadowing</button><button class="btn ps-more" id="ps-u-more" type="button">More <span>···</span></button></section>
+  <section class="ps-player" aria-label="Listening player"><div class="ps-player-modes"><button type="button" id="ps-u-natural" aria-pressed="true">Natural</button><button type="button" id="ps-u-slow" aria-pressed="false">Slow</button></div><input type="range" class="ps-player-track" id="ps-u-seek" min="0" max="1" value="0" step=".05" aria-label="再生位置" disabled><div class="ps-player-time"><span id="ps-u-time">0:00 / --:--</span><select id="ps-u-rate" aria-label="再生速度"><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.25">1.25×</option></select></div><div class="ps-player-actions"><button id="ps-u-back" type="button" aria-label="5秒戻る"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 8l5 4M3 8h11a6 6 0 1 1-6 6"/></svg><span>5s</span></button><button id="ps-unified-play" type="button" aria-label="再生"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a1 1 0 0 1 1.5-.85l11 6.5a1 1 0 0 1 0 1.7l-11 6.5A1 1 0 0 1 8 18.5z"/></svg></button><button id="ps-u-forward" type="button" aria-label="5秒進む"><span>5s</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 4 5 4-5 4m5-4H10a6 6 0 1 0 6 6"/></svg></button></div><div class="ps-player-sub"><button id="ps-u-stop" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor" stroke="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.8"/></svg><span>Stop</span></button><button id="ps-unified-loop" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg><span>A–B</span></button></div><div id="ps-u-status" class="audio-status" role="status"></div></section>
+  <section class="ps-main-tools" aria-label="Learning tools"><div class="ps-group-title">LEARNING TOOLS</div><button class="btn" type="button" data-ps-mode="interactive"><span class="ps-tool-icon">≡</span>Text / Listening</button><button class="btn" type="button" data-ps-mode="point"><span class="ps-tool-icon">◎</span>Get the Point</button><button class="btn" type="button" data-ps-mode="newwords"><span class="ps-tool-icon">Aa</span>Vocabulary <span class="ps-v-chevron" aria-hidden="true">⌄</span></button><div id="ps-v-sub" class="ps-v-sub" hidden><button type="button" id="ps-v-listen">Pronunciation</button><button type="button" id="ps-v-cards">Flashcards</button><button type="button" id="ps-v-quiz">Quiz</button><button type="button" id="ps-v-speak">Speak</button></div><button class="btn" type="button" data-ps-mode="compre"><span class="ps-tool-icon">✓</span>Comprehension</button><div class="ps-answers" id="ps-u-answers" hidden><button type="button" id="ps-u-a1">Answer 1</button><button type="button" id="ps-u-a2">Answer 2</button></div><button class="btn btn-reading" id="ps-u-reading" type="button"><span class="ps-tool-icon">◉</span>Reading / Shadowing</button><button class="btn ps-more" id="ps-u-more" type="button">More <span>···</span></button></section>
   <div id="ps-legacy-controls" hidden>
             <div class="sidebar-group">
                 <div class="audio-wrapper">
@@ -635,47 +702,21 @@ body{background:radial-gradient(ellipse at 0 0,#f1d9e0 0%,transparent 44%),linea
     <!-- Success chime is generated by Web Audio; no missing MP3 dependency. -->
 
     <!-- 音読機能モーダル (大型化・ボタン統合済) -->
-    <div id="readingModal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeReadingModal()">✖</button>
-            <h2 class="reading-heading">Reading Practice 🎤</h2>
-            
-            <div class="mode-selector">
-                <button class="btn btn-mode active" id="btn-readaloud" onclick="setReadingMode('readaloud')">Read Aloud</button>
-                <button class="btn btn-mode" id="btn-shadowing" onclick="setReadingMode('shadowing')">Shadowing</button>
-            </div>
-            
-            <div id="shadowing-options" class="hidden">
-                <label><input type="radio" name="shadowSpeed" value="natural" checked> Natural Speed</label>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <label><input type="radio" name="shadowSpeed" value="slow"> Slow Speed</label>
-            </div>
-
-            <div id="readingStatus" class="reading-status" role="status" aria-live="polite"></div>
-            <div class="transcript-display" id="targetText"></div>
-            <div class="user-speech-display" id="userSpeechText"></div>
-
-            <!-- トグル式マイクボタン -->
-            <div class="mic-controls">
-                <button class="btn btn-mic" id="toggleMicBtn" onclick="toggleReading()">Start 🎤</button>
-            </div>
-
-            <div class="result-area" id="resultArea">
-                <div class="gauge-container">
-                    <svg viewBox="0 0 100 50" class="gauge-svg">
-                        <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" />
-                        <path class="gauge-fill" id="gaugeFill" d="M 10 50 A 40 40 0 0 1 90 50" />
-                    </svg>
-                    <div class="gauge-text">
-                        <span id="accuracyScore">0</span>%
-                    </div>
-                </div>
-                <p id="feedbackMsg" class="feedback-msg"></p>
-            </div>
-            <div id="readingHistory" class="reading-history" aria-label="Reading history"></div>
-        </div>
+    <div id="readingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ps-reading-title">
+  <div class="modal-content ps-reading-studio">
+    <header class="ps-r-head"><div><div class="ps-r-kicker">POWERSLIDE · READING STUDIO</div><h2 class="reading-heading" id="ps-reading-title">Reading Practice</h2></div><button class="close-btn" type="button" aria-label="閉じる" onclick="closeReadingModal()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="mode-selector"><button class="btn btn-mode active" id="btn-readaloud" onclick="setReadingMode('readaloud')"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> Read Aloud</button><button class="btn btn-mode" id="btn-shadowing" onclick="setReadingMode('shadowing')"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></svg> Shadowing</button></div>
+    <div class="ps-r-work">
+      <section class="ps-r-left">
+        <div class="ps-r-textbar" id="ps-r-textbar"><span>TRANSCRIPT</span><div><button id="ps-r-minus" type="button" aria-label="文字を小さく">A−</button><button id="ps-r-plus" type="button" aria-label="文字を大きく">A＋</button></div></div>
+        <div class="transcript-display" id="targetText"></div>
+        <div class="ps-shadow-guide" id="ps-shadow-guide" hidden><div class="ps-headphone-mark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2M3 13h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm18 0h-3a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2z"/></svg></div><h3>Listen. Follow. Speak.</h3><p>イヤホンを装着し、Startを押してください。<br>お手本音声を追いかけながら、マイクに向かって発声しましょう。</p><div id="shadowing-options" class="hidden"><label><input type="radio" name="shadowSpeed" value="natural" checked> Natural</label><label><input type="radio" name="shadowSpeed" value="slow"> Slow</label></div><label class="ps-headphone-confirm"><input type="checkbox" id="ps-headphones-confirm"> イヤホンを装着しました</label><p class="ps-r-note">スピーカー音がマイクに入ると判定が不正確になります。</p></div>
+        <div class="ps-r-rec-label">YOUR SPEECH <span id="ps-r-count">0 words</span></div><div class="user-speech-display" id="userSpeechText" aria-live="off"></div>
+      </section>
+      <aside class="ps-r-results"><div class="ps-r-kicker">PERFORMANCE</div><div id="resultArea" class="result-area"><div class="gauge-container"><svg viewBox="0 0 100 55" class="gauge-svg"><defs><linearGradient id="ps-r-gold"><stop stop-color="#a51b42"/><stop offset="1" stop-color="#d8ae68"/></linearGradient></defs><path class="gauge-bg" d="M10 50 A40 40 0 0 1 90 50"/><path class="gauge-fill" id="gaugeFill" stroke="url(#ps-r-gold)" d="M10 50 A40 40 0 0 1 90 50"/></svg><div class="gauge-text"><span id="accuracyScore">—</span><small>%</small></div></div><div class="ps-r-metric-label">ACCURACY</div><div class="ps-r-wpm"><strong id="ps-r-wpm">—</strong><span>WPM</span></div><p id="feedbackMsg" class="feedback-msg">音読・発話の結果がここに表示されます。</p><p class="ps-r-note">音声認識された語の一致率と発話速度の目安です。</p></div><div id="readingHistory" class="reading-history" aria-label="Reading history"></div></aside>
     </div>
-
+    <footer class="ps-r-footer"><div class="reading-status" id="readingStatus" role="status" aria-live="polite"></div><div class="mic-controls"><button class="btn btn-mic" id="toggleMicBtn" onclick="toggleReading()"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> Start</button></div><div class="ps-r-elapsed" id="ps-r-elapsed">00:00</div></footer>
+  </div></div>
     <!-- Popup is outside the lesson panel to avoid clipping on iPad. -->
     <div id="interactivePopup" class="ir-popup" role="dialog" aria-modal="true" aria-labelledby="irPopupTitle" hidden>
         <div class="ir-popup-card">
@@ -1074,7 +1115,7 @@ refreshNodes();updateToggle();
 const by=id=>document.getElementById(id), tracks={natural:getAudioElement('natural'),slow:getAudioElement('slow')};
 let type='natural';const seek=by('ps-u-seek'),rate=by('ps-u-rate'),play=by('ps-unified-play'),dialog=by('ps-u-settings'),list=by('irSentenceList');
 const fmt=t=>Number.isFinite(t)?Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'):'--:--';
-function update(){const a=tracks[type],ok=Number.isFinite(a.duration)&&a.duration>0;seek.disabled=!ok;seek.max=ok?a.duration:1;seek.value=ok?a.currentTime:0;by('ps-u-time').textContent=fmt(a.currentTime)+' / '+fmt(a.duration);play.textContent=a.paused||a.ended?'▶':'Ⅱ';play.setAttribute('aria-label',a.paused||a.ended?'再生':'一時停止');by('ps-u-natural').setAttribute('aria-pressed',String(type==='natural'));by('ps-u-slow').setAttribute('aria-pressed',String(type==='slow'));rate.value=String(by('ps-'+type+'-rate').value);by('ps-unified-loop').setAttribute('aria-pressed',String(loopStates[type].active));const l=loopStates[type];by('ps-u-loopnote').textContent='A: '+(l.start===null?'—':fmt(l.start))+' / B: '+(l.end===null?'—':fmt(l.end))+(l.active?' · Repeat ON':'')}
+function update(){const a=tracks[type],ok=Number.isFinite(a.duration)&&a.duration>0;seek.disabled=!ok;seek.max=ok?a.duration:1;seek.value=ok?a.currentTime:0;by('ps-u-time').textContent=fmt(a.currentTime)+' / '+fmt(a.duration);play.innerHTML=a.paused||a.ended?"<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"currentColor\" stroke=\"none\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5.5a1 1 0 0 1 1.5-.85l11 6.5a1 1 0 0 1 0 1.7l-11 6.5A1 1 0 0 1 8 18.5z\"/></svg>":"<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" fill=\"currentColor\" stroke=\"none\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"6.5\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1\"/><rect x=\"13.5\" y=\"4.5\" width=\"4\" height=\"15\" rx=\"1\"/></svg>";play.setAttribute('aria-label',a.paused||a.ended?'再生':'一時停止');by('ps-u-natural').setAttribute('aria-pressed',String(type==='natural'));by('ps-u-slow').setAttribute('aria-pressed',String(type==='slow'));rate.value=String(by('ps-'+type+'-rate').value);by('ps-unified-loop').setAttribute('aria-pressed',String(loopStates[type].active));const l=loopStates[type];by('ps-u-loopnote').textContent='A: '+(l.start===null?'—':fmt(l.start))+' / B: '+(l.end===null?'—':fmt(l.end))+(l.active?' · Repeat ON':'')}
 function choose(next){if(type===next)return;const was=!tracks[type].paused;tracks[type].pause();updatePlayButtonUI(type,false);type=next;update();if(was){if(activeSlideType==='transcript')showInteractiveLesson(currentFolder);togglePlayPause(type)}}
 by('ps-u-natural').onclick=()=>choose('natural');by('ps-u-slow').onclick=()=>choose('slow');
 play.onclick=()=>{if(tracks[type].paused&&activeSlideType==='transcript')showInteractiveLesson(currentFolder);togglePlayPause(type)};
@@ -1097,6 +1138,32 @@ let fitFrame=0;function fit(){fitFrame=0;if(by('interactiveReading').hidden||!li
 function scheduleFit(){if(!fitFrame)fitFrame=requestAnimationFrame(fit)}
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(scheduleFit).observe(list);new MutationObserver(scheduleFit).observe(list,{childList:true});new MutationObserver(scheduleFit).observe(by('interactiveReading'),{attributes:true,attributeFilter:['hidden']});new MutationObserver(scheduleFit).observe(document.documentElement,{attributes:true,attributeFilter:['style']});window.addEventListener('resize',scheduleFit);window.addEventListener('load',()=>{active();update();scheduleFit()});
 update();scheduleFit();
+})();
+</script>
+
+<script id="ps-studio-v3-script">
+(function(){
+'use strict';
+const by=id=>document.getElementById(id),img=by('contentLayer'),screen=by('mainScreen'),frame=by('ps-slide-frame'),nav=document.querySelector('.nav-container');
+const keyData=[[1880,941,"AC",[54,406,725,65],[1018,602,445,64]],[1866,887,"BD",[57,535,360,60],[1007,596,615,62]],[1896,905,"DA",[63,604,330,63],[1026,404,815,125]],[1881,912,"CC",[58,536,365,64],[1008,536,351,64]],[1866,899,"CB",[57,589,755,62],[1004,532,789,117]],[1889,890,"AA",[55,406,334,64],[1017,404,815,64]],[1870,870,"CD",[57,529,356,64],[1014,663,205,63]],[1896,897,"CD",[60,613,235,64],[1026,675,820,62]],[1847,910,"DB",[64,653,455,63],[995,464,748,115]],[1882,917,"BD",[50,475,725,65],[1008,605,630,65]],[1888,870,"BA",[55,472,805,65],[1024,337,837,63]],[1887,990,"AC",[55,411,780,63],[1029,544,572,63]],[1897,922,"BC",[56,547,265,64],[1021,542,809,125]],[1897,992,"CB",[53,558,270,64],[1029,556,760,126]],[1879,852,"BD",[62,401,293,63],[1016,530,842,64]],[1859,927,"AB",[50,417,780,64],[1036,483,505,64]],[1891,948,"BD",[52,482,650,64],[1031,678,730,125]],[1880,906,"CD",[47,549,425,64],[1027,688,451,64]],[1880,921,"CC",[52,601,780,125],[1018,536,390,64]],[1852,899,"AD",[55,400,650,63],[993,655,300,64]]];
+const answers=Array.from(document.querySelectorAll('.answer-box'));
+function locate(){if(activeSlideType!=='compre'||!img.naturalWidth||!img.naturalHeight||!img.complete||!img.getAttribute('src')?.endsWith(currentFolder+'/compre.png'))return;
+const row=keyData[Number(currentFolder.slice(4))-1];if(!row)return;const r=img.getBoundingClientRect(),p=screen.getBoundingClientRect();if(!r.width||!r.height)return;const scale=Math.min(r.width/img.naturalWidth,r.height/img.naturalHeight),w=img.naturalWidth*scale,h=img.naturalHeight*scale,x0=r.left-p.left+(r.width-w)/2,y0=r.top-p.top+(r.height-h)/2;
+answers.forEach((box,i)=>{const [x,y,bw,bh]=row[3+i];box.classList.remove('answer-key');box.textContent='';box.style.left=(x0+x/row[0]*w)+'px';box.style.top=(y0+y/row[1]*h)+'px';box.style.width=(bw/row[0]*w)+'px';box.style.height=(bh/row[1]*h)+'px'})
+}
+function refresh(){const imageMode=!!activeSlideType&&activeSlideType!=='interactive';screen.classList.toggle('ps-image-mode',imageMode);const lesson=newsData[currentFolder];if(lesson){by('ps-slide-category').textContent='NEWS '+currentFolder.slice(4).padStart(2,'0')+'  /  '+lesson.category;by('ps-slide-title').textContent=lesson.title}
+by('ps-v-sub').hidden=activeSlideType!=='newwords';if(activeSlideType==='compre')locate();
+}
+const originalAnswer=toggleAnswer;toggleAnswer=function(n){originalAnswer(n);locate()};
+img.addEventListener('load',locate);new MutationObserver(()=>{refresh();requestAnimationFrame(locate)}).observe(img,{attributes:true,attributeFilter:['style','src']});new MutationObserver(refresh).observe(by('interactiveReading'),{attributes:true,attributeFilter:['hidden']});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(locate).observe(screen);
+window.addEventListener('resize',locate);window.addEventListener('load',refresh);
+by('ps-v-listen').onclick=()=>toggleMainAudio('vocab');
+by('ps-v-cards').onclick=()=>{by('ps-vocab').click();by('ps-flash-mode').click()};
+by('ps-v-quiz').onclick=()=>{by('ps-vocab').click();by('ps-quiz-mode').click()};
+by('ps-v-speak').onclick=()=>{stopAllAudio();const words=(newsData[currentFolder]?.vocabulary||[]);if(!words.length)return;let idx=0,recognizer=null,token=0;const render=()=>{const w=words[idx];cnnOpenPopup('Vocabulary speaking', (idx+1)+' / '+words.length,body=>{const title=cnnCreate('p','ir-meaning',w.word);const meaning=cnnCreate('p','ir-japanese-text',w.japanese);const status=cnnCreate('p','ir-context','お手本を聞いてから発声してください。');const controls=cnnCreate('div','ir-popup-actions');controls.append(cnnButton('Listen',()=>cnnSpeak(w.word)),cnnButton('Speak',()=>{const Engine=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Engine){status.textContent='このブラウザは音声認識に対応していません。';return}if(recognizer)try{recognizer.abort()}catch(e){}cnnStopVoice();const t=++token;const r=new Engine();recognizer=r;r.lang='en-US';r.interimResults=false;r.onresult=e=>{if(token!==t||by('interactivePopup').hidden)return;const heard=e.results[0][0].transcript;const normalize=x=>String(x).toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();status.textContent=(normalize(heard)===normalize(w.word)?'Match: ':'Heard: ')+heard};r.onerror=e=>{if(token===t)status.textContent='音声認識: '+e.error};try{r.start();status.textContent='Listening…'}catch(e){status.textContent='マイクを開始できません。'}}),cnnButton('Next',()=>{token++;if(recognizer)try{recognizer.abort()}catch(e){}idx=(idx+1)%words.length;render()}));body.append(title,meaning,controls,status)})};render();const observer=new MutationObserver(()=>{if(by('interactivePopup').hidden){token++;if(recognizer)try{recognizer.abort()}catch(e){}observer.disconnect()}});observer.observe(by('interactivePopup'),{attributes:true,attributeFilter:['hidden']})};
+let font=0;function fontChange(delta){const target=by('targetText');if(!font)font=parseFloat(getComputedStyle(target).fontSize)||27;font=Math.max(16,Math.min(48,font+delta));target.style.setProperty('--ps-r-font',font+'px')};by('ps-r-minus').onclick=()=>fontChange(-2);by('ps-r-plus').onclick=()=>fontChange(2);
+refresh();
 })();
 </script>
 </body>
